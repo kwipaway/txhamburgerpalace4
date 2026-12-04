@@ -438,6 +438,40 @@
       font-weight: 700;
     }
 
+    .house-dressings {
+      margin-top: 1.15rem;
+      padding: 1rem 1.1rem;
+      border: 1px solid #e4d3b6;
+      border-radius: 0.75rem;
+      background: var(--white);
+    }
+
+    .house-dressings h3 {
+      margin-bottom: 0.65rem;
+      color: var(--red);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.1rem;
+    }
+
+    .dressing-tags {
+      display: flex;
+      margin: 0;
+      padding: 0;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      list-style: none;
+    }
+
+    .dressing-tags li {
+      padding: 0.35rem 0.75rem;
+      border: 1px solid var(--gold);
+      border-radius: 99px;
+      background: #fff8e9;
+      color: var(--charcoal);
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+
     .no-results {
       margin: 0 0 2rem;
       padding: 1.25rem;
@@ -670,13 +704,13 @@
             <div class="item-title-row"><h3>Hickory Burger</h3><span class="price">$8.50</span></div>
             <p class="item-note">With Swiss cheese.</p>
           </article>
-          <article class="menu-item" data-search="california burger guacamole bacon">
+          <article class="menu-item" data-search="california burger guacamole bacon cheese">
             <div class="item-title-row"><h3>California Burger</h3><span class="price">$10.95</span></div>
-            <p class="item-note">Bacon and guacamole.</p>
+            <p class="item-note">Includes guacamole, bacon, and cheese.</p>
           </article>
-          <article class="menu-item" data-search="john's own burger double meat grilled onions">
+          <article class="menu-item" data-search="john's own burger double meat cheese grilled onions">
             <div class="item-title-row"><h3>John's Own Burger</h3><span class="price">$10.95</span></div>
-            <p class="item-note">Double meat with grilled onions.</p>
+            <p class="item-note">Includes double meat, cheese, and grilled onions.</p>
           </article>
           <article class="menu-item" data-search="texas blackened burger blackened burger">
             <div class="item-title-row"><h3>Texas Blackened Burger</h3><span class="price">$8.50</span></div>
@@ -733,7 +767,6 @@
       <section class="menu-section" id="salads" aria-labelledby="salads-title">
         <div class="section-heading">
           <h2 id="salads-title">Salads</h2>
-          <p>House dressings: Ranch, Italian, Honey Mustard, Blue Cheese.</p>
         </div>
         <div class="menu-grid">
           <article class="menu-item" data-search="texas super salad ham bacon">
@@ -746,6 +779,15 @@
           <article class="menu-item" data-search="fried chicken salad">
             <div class="item-title-row"><h3>Fried Chicken Salad</h3><span class="price">$10.95</span></div>
           </article>
+        </div>
+        <div class="house-dressings searchable-note" aria-labelledby="house-dressings-title">
+          <h3 id="house-dressings-title">House Dressings</h3>
+          <ul class="dressing-tags">
+            <li>Ranch</li>
+            <li>Italian</li>
+            <li>Honey Mustard</li>
+            <li>Blue Cheese</li>
+          </ul>
         </div>
       </section>
 
@@ -840,7 +882,7 @@
       let visibleCount = 0;
 
       for (const item of menuItems) {
-        const sharedNotes = [...(item.closest(".menu-section")?.querySelectorAll(".burger-note, .section-heading p") || [])]
+        const sharedNotes = [...(item.closest(".menu-section")?.querySelectorAll(".burger-note, .section-heading p, .searchable-note") || [])]
           .map(note => note.textContent)
           .join(" ");
         const searchableText = normalizeSearchText(`${item.textContent} ${item.dataset.search || ""} ${sharedNotes}`);
