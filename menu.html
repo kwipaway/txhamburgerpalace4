@@ -1,11 +1,730 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore the official menu at Texas Hamburger Palace in Houston, Texas: burgers, house specialties, salads, sides, and drinks.">
+  <meta name="theme-color" content="#a62125">
+  <title>Menu | Texas Hamburger Palace</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --red: #a62125;
+      --red-dark: #79191d;
+      --cream: #fff5e3;
+      --cream-deep: #f3e5ca;
+      --charcoal: #25211e;
+      --muted: #685f55;
+      --gold: #d99a47;
+      --white: #fffdf8;
+      --shadow: 0 12px 30px rgb(37 33 30 / 8%);
+      font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+      scroll-behavior: smooth;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--cream);
+      color: var(--charcoal);
+      line-height: 1.6;
+    }
+
+    a { color: inherit; }
+    a:focus-visible, button:focus-visible, input:focus-visible {
+      outline: 3px solid var(--gold);
+      outline-offset: 4px;
+    }
+
+    .skip-link {
+      position: absolute;
+      z-index: 20;
+      top: 0.75rem;
+      left: 0.75rem;
+      padding: 0.7rem 1rem;
+      transform: translateY(-160%);
+      border-radius: 0.4rem;
+      background: var(--white);
+      color: var(--charcoal);
+    }
+
+    .skip-link:focus { transform: translateY(0); }
+
+    .site-header {
+      position: relative;
+      z-index: 5;
+      background: var(--red);
+      color: var(--white);
+    }
+
+    .header-inner {
+      display: flex;
+      width: min(1120px, calc(100% - 2.5rem));
+      min-height: 76px;
+      margin: auto;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.7rem;
+      color: inherit;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      line-height: 1.1;
+      text-decoration: none;
+    }
+
+    .brand-mark {
+      display: grid;
+      width: 40px;
+      height: 40px;
+      flex: 0 0 40px;
+      align-content: center;
+      gap: 4px;
+      padding: 8px;
+      border: 2px solid var(--gold);
+      border-radius: 50%;
+    }
+
+    .brand-mark span {
+      display: block;
+      height: 4px;
+      border-radius: 99px;
+      background: var(--cream);
+    }
+
+    .brand-mark span:nth-child(2) { background: var(--gold); }
+
+    .primary-nav ul {
+      display: flex;
+      margin: 0;
+      padding: 0;
+      align-items: center;
+      gap: clamp(0.9rem, 3vw, 2rem);
+      list-style: none;
+    }
+
+    .primary-nav a {
+      display: inline-block;
+      padding: 0.6rem 0;
+      color: inherit;
+      font-size: 0.95rem;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .primary-nav a:hover,
+    .primary-nav a[aria-current="page"] { color: #ffe0aa; }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: clamp(4.5rem, 10vw, 7.5rem) 1.25rem clamp(4rem, 8vw, 6rem);
+      background:
+        radial-gradient(ellipse at 86% 22%, rgb(217 154 71 / 22%), transparent 26rem),
+        linear-gradient(130deg, var(--red-dark), var(--red) 60%, #b8322e);
+      color: var(--white);
+      text-align: center;
+    }
+
+    .hero::after {
+      position: absolute;
+      right: -4rem;
+      bottom: -7rem;
+      width: 19rem;
+      height: 19rem;
+      border: 2px solid rgb(255 245 227 / 15%);
+      border-radius: 50%;
+      box-shadow: 0 0 0 2rem rgb(255 245 227 / 5%), 0 0 0 4rem rgb(255 245 227 / 4%);
+      content: "";
+      pointer-events: none;
+    }
+
+    .hero-inner { position: relative; z-index: 1; }
+
+    .eyebrow {
+      margin: 0 0 0.6rem;
+      color: #ffe0aa;
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+    }
+
+    h1, h2, h3, p { margin-top: 0; }
+
+    h1 {
+      margin-bottom: 0.65rem;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(2.8rem, 7vw, 5.2rem);
+      letter-spacing: -0.045em;
+      line-height: 1.05;
+    }
+
+    .hero p:last-child {
+      max-width: 39rem;
+      margin: 0 auto;
+      color: #fff4e8;
+      font-size: clamp(1rem, 2vw, 1.15rem);
+    }
+
+    main { padding-bottom: 4rem; }
+
+    .menu-tools {
+      position: sticky;
+      z-index: 4;
+      top: 0;
+      border-bottom: 1px solid #e8d9bf;
+      background: rgb(255 245 227 / 96%);
+      backdrop-filter: blur(10px);
+    }
+
+    .tools-inner {
+      width: min(1120px, calc(100% - 2.5rem));
+      margin: auto;
+      padding: 1rem 0 0.8rem;
+    }
+
+    .search-row {
+      display: flex;
+      max-width: 560px;
+      margin: 0 auto 0.75rem;
+      gap: 0.55rem;
+    }
+
+    .search-wrap { position: relative; flex: 1; }
+
+    .search-icon {
+      position: absolute;
+      top: 50%;
+      left: 0.9rem;
+      width: 15px;
+      height: 15px;
+      transform: translateY(-60%);
+      border: 2px solid var(--muted);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .search-icon::after {
+      position: absolute;
+      right: -5px;
+      bottom: -3px;
+      width: 7px;
+      height: 2px;
+      transform: rotate(45deg);
+      border-radius: 3px;
+      background: var(--muted);
+      content: "";
+    }
+
+    #menu-search {
+      width: 100%;
+      min-height: 46px;
+      padding: 0.65rem 0.9rem 0.65rem 2.6rem;
+      border: 1px solid #cbbba2;
+      border-radius: 0.55rem;
+      background: var(--white);
+      color: var(--charcoal);
+      font: inherit;
+    }
+
+    #menu-search::placeholder { color: #74695f; opacity: 1; }
+
+    #clear-search {
+      min-height: 46px;
+      padding: 0.6rem 0.9rem;
+      border: 1px solid #cbbba2;
+      border-radius: 0.55rem;
+      background: var(--white);
+      color: var(--charcoal);
+      cursor: pointer;
+      font: inherit;
+      font-weight: 700;
+    }
+
+    #clear-search:hover { border-color: var(--red); color: var(--red); }
+
+    .category-nav { overflow-x: auto; scrollbar-width: thin; }
+
+    .category-nav ul {
+      display: flex;
+      width: max-content;
+      min-width: 100%;
+      margin: 0;
+      padding: 0 0 0.2rem;
+      justify-content: center;
+      gap: 0.5rem;
+      list-style: none;
+    }
+
+    .category-nav a {
+      display: inline-block;
+      padding: 0.45rem 0.8rem;
+      border: 1px solid transparent;
+      border-radius: 99px;
+      color: var(--charcoal);
+      font-size: 0.86rem;
+      font-weight: 700;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .category-nav a:hover {
+      border-color: var(--red);
+      color: var(--red);
+    }
+
+    .menu-content {
+      width: min(1120px, calc(100% - 2.5rem));
+      margin: 0 auto;
+      padding-top: 2.5rem;
+    }
+
+    .menu-section {
+      scroll-margin-top: 190px;
+      margin-bottom: 3.25rem;
+    }
+
+    .section-heading {
+      display: flex;
+      margin-bottom: 1.2rem;
+      align-items: end;
+      justify-content: space-between;
+      gap: 1rem;
+      border-bottom: 2px solid var(--gold);
+    }
+
+    .section-heading h2 {
+      margin: 0 0 0.6rem;
+      color: var(--red);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(1.7rem, 4vw, 2.25rem);
+      line-height: 1.15;
+    }
+
+    .section-heading p {
+      margin: 0 0 0.6rem;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1rem;
+    }
+
+    .menu-item {
+      display: flex;
+      min-height: 116px;
+      padding: 1.15rem;
+      flex-direction: column;
+      border: 1px solid #eee1cb;
+      border-radius: 0.75rem;
+      background: var(--white);
+      box-shadow: var(--shadow);
+    }
+
+    .item-title-row {
+      display: flex;
+      margin-bottom: 0.35rem;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .menu-item h3 {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.1rem;
+      line-height: 1.3;
+    }
+
+    .price {
+      flex: 0 0 auto;
+      color: var(--red);
+      font-size: 1rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .menu-item p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .menu-item .item-note { margin-top: auto; padding-top: 0.35rem; }
+
+    .no-results {
+      margin: 0 0 2rem;
+      padding: 1.25rem;
+      border: 1px dashed #cbbba2;
+      border-radius: 0.75rem;
+      background: var(--white);
+      text-align: center;
+    }
+
+    .contact-band {
+      padding: 2.5rem 1.25rem;
+      background: var(--charcoal);
+      color: var(--white);
+      text-align: center;
+    }
+
+    .contact-band h2 {
+      margin-bottom: 0.35rem;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(1.7rem, 4vw, 2.25rem);
+    }
+
+    .contact-band p { margin-bottom: 1rem; color: #eee1ce; }
+
+    .call-button {
+      display: inline-block;
+      padding: 0.8rem 1.2rem;
+      border: 2px solid var(--gold);
+      border-radius: 99px;
+      background: var(--gold);
+      color: var(--charcoal);
+      font-weight: 800;
+      text-decoration: none;
+    }
+
+    .call-button:hover { background: transparent; color: var(--white); }
+
+    .site-footer {
+      padding: 1.3rem 1.25rem;
+      background: #171513;
+      color: #e8ddcf;
+      text-align: center;
+      font-size: 0.85rem;
+    }
+
+    .site-footer p { margin: 0.25rem 0; }
+    .site-footer a { color: #ffe0aa; }
+
+    @media (max-width: 820px) {
+      .menu-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .category-nav ul { justify-content: flex-start; }
+    }
+
+    @media (max-width: 600px) {
+      .header-inner {
+        width: min(100% - 1.5rem, 1120px);
+        min-height: auto;
+        padding: 0.8rem 0;
+        flex-direction: column;
+        gap: 0.5rem;
+      }
+
+      .brand { font-size: 1rem; }
+      .brand-mark { width: 34px; height: 34px; flex-basis: 34px; }
+      .primary-nav { width: 100%; }
+      .primary-nav ul { justify-content: center; gap: clamp(0.8rem, 5vw, 1.5rem); }
+      .primary-nav a { padding: 0.35rem 0; font-size: 0.88rem; }
+      .tools-inner, .menu-content { width: calc(100% - 1.5rem); }
+      .menu-section { scroll-margin-top: 180px; }
+      .menu-grid { grid-template-columns: 1fr; gap: 0.7rem; }
+      .menu-item { min-height: 0; padding: 1rem; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
 </head>
 <body>
-    <p>Vanessa</p>
+  <a class="skip-link" href="#main-content">Skip to menu</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html" aria-label="Texas Hamburger Palace home">
+        <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+        <span>Texas Hamburger<br>Palace</span>
+      </a>
+      <nav class="primary-nav" aria-label="Main navigation">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="menu.html" aria-current="page">Menu</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero" aria-labelledby="page-title">
+    <div class="hero-inner">
+      <p class="eyebrow">Houston, Texas</p>
+      <h1 id="page-title">Our Menu</h1>
+      <p>Fresh, Quality, Value, and Delicious. Find a favorite, then give us a call for takeout.</p>
+    </div>
+  </section>
+
+  <main id="main-content">
+    <div class="menu-tools">
+      <div class="tools-inner">
+        <div class="search-row">
+          <div class="search-wrap">
+            <span class="search-icon" aria-hidden="true"></span>
+            <label for="menu-search" class="skip-link">Search menu</label>
+            <input id="menu-search" type="search" placeholder="Search menu items..." autocomplete="off">
+          </div>
+          <button id="clear-search" type="button" hidden>Clear</button>
+        </div>
+        <nav class="category-nav" aria-label="Menu categories">
+          <ul>
+            <li><a href="#burgers">Burgers</a></li>
+            <li><a href="#burger-add-ons">Burger Add-ons</a></li>
+            <li><a href="#extras">Extras</a></li>
+            <li><a href="#specialties">House Specialties</a></li>
+            <li><a href="#salads">Salads</a></li>
+            <li><a href="#sides">Side Orders</a></li>
+            <li><a href="#drinks">Drinks</a></li>
+          </ul>
+        </nav>
+      </div>
+    </div>
+
+    <div class="menu-content">
+      <p id="no-results" class="no-results" role="status" hidden>No menu items match your search. Try another term.</p>
+
+      <section class="menu-section" id="burgers" aria-labelledby="burgers-title">
+        <div class="section-heading">
+          <h2 id="burgers-title">Burgers</h2>
+        </div>
+        <div class="menu-grid">
+          <article class="menu-item" data-search="hamburger">
+            <div class="item-title-row"><h3>Hamburger</h3><span class="price">$8.25</span></div>
+          </article>
+          <article class="menu-item" data-search="cheeseburger">
+            <div class="item-title-row"><h3>Cheeseburger</h3><span class="price">$8.50</span></div>
+          </article>
+          <article class="menu-item" data-search="bacon cheeseburger bacon cheese">
+            <div class="item-title-row"><h3>Bacon Cheeseburger</h3><span class="price">$9.85</span></div>
+            <p class="item-note">Bacon, cheese</p>
+          </article>
+          <article class="menu-item" data-search="jalapeno cheeseburger jalapeno cheese">
+            <div class="item-title-row"><h3>Jalapeno Cheeseburger</h3><span class="price">$9.10</span></div>
+            <p class="item-note">Jalapeno, cheese</p>
+          </article>
+          <article class="menu-item" data-search="chili burger chili">
+            <div class="item-title-row"><h3>Chili Burger</h3><span class="price">$8.95</span></div>
+            <p class="item-note">Chili</p>
+          </article>
+          <article class="menu-item" data-search="swiss burger">
+            <div class="item-title-row"><h3>Swiss Burger</h3><span class="price">$8.50</span></div>
+          </article>
+          <article class="menu-item" data-search="mushroom swiss burger mushrooms swiss cheese">
+            <div class="item-title-row"><h3>Mushroom Swiss Burger</h3><span class="price">$9.50</span></div>
+            <p class="item-note">Mushrooms, Swiss cheese</p>
+          </article>
+          <article class="menu-item" data-search="hickory burger">
+            <div class="item-title-row"><h3>Hickory Burger</h3><span class="price">$8.50</span></div>
+          </article>
+          <article class="menu-item" data-search="california burger guacamole bacon cheese">
+            <div class="item-title-row"><h3>California Burger</h3><span class="price">$10.95</span></div>
+            <p class="item-note">Guacamole, bacon, cheese</p>
+          </article>
+          <article class="menu-item" data-search="john's own burger double meat cheese grilled onions">
+            <div class="item-title-row"><h3>John's Own Burger</h3><span class="price">$10.95</span></div>
+            <p class="item-note">Double meat, cheese, grilled onions</p>
+          </article>
+          <article class="menu-item" data-search="blackened burger">
+            <div class="item-title-row"><h3>Blackened Burger</h3><span class="price">$8.50</span></div>
+          </article>
+        </div>
+      </section>
+
+      <section class="menu-section" id="burger-add-ons" aria-labelledby="add-ons-title">
+        <div class="section-heading">
+          <h2 id="add-ons-title">Burger Add-ons</h2>
+        </div>
+        <div class="menu-grid">
+          <article class="menu-item" data-search="extra patty add-on"><div class="item-title-row"><h3>Extra Patty</h3><span class="price">$2.75</span></div></article>
+          <article class="menu-item" data-search="buffalo patty add-on"><div class="item-title-row"><h3>Buffalo Patty</h3><span class="price">$5.25</span></div></article>
+          <article class="menu-item" data-search="turkey patty add-on"><div class="item-title-row"><h3>Turkey Patty</h3><span class="price">$4.00</span></div></article>
+          <article class="menu-item" data-search="chicken patty add-on"><div class="item-title-row"><h3>Chicken Patty</h3><span class="price">$4.00</span></div></article>
+        </div>
+      </section>
+
+      <section class="menu-section" id="extras" aria-labelledby="extras-title">
+        <div class="section-heading">
+          <h2 id="extras-title">Extras for Burgers</h2>
+        </div>
+        <div class="menu-grid">
+          <article class="menu-item" data-search="bacon"><div class="item-title-row"><h3>Bacon</h3><span class="price">$2.50</span></div></article>
+          <article class="menu-item" data-search="grilled onions"><div class="item-title-row"><h3>Grilled Onions</h3><span class="price">$0.75</span></div></article>
+          <article class="menu-item" data-search="cheese"><div class="item-title-row"><h3>Cheese</h3><span class="price">$0.95</span></div></article>
+          <article class="menu-item" data-search="jalapeno slices"><div class="item-title-row"><h3>Jalapeno Slices</h3><span class="price">$0.75</span></div></article>
+          <article class="menu-item" data-search="hickory sauce"><div class="item-title-row"><h3>Hickory Sauce</h3><span class="price">$0.55</span></div></article>
+          <article class="menu-item" data-search="ranch"><div class="item-title-row"><h3>Ranch</h3><span class="price">$0.50</span></div></article>
+          <article class="menu-item" data-search="sauteed mushrooms"><div class="item-title-row"><h3>Sauteed Mushrooms</h3><span class="price">$0.95</span></div></article>
+          <article class="menu-item" data-search="chili"><div class="item-title-row"><h3>Chili</h3><span class="price">$1.95</span></div></article>
+          <article class="menu-item" data-search="guacamole"><div class="item-title-row"><h3>Guacamole</h3><span class="price">$1.75</span></div></article>
+          <article class="menu-item" data-search="chips"><div class="item-title-row"><h3>Chips</h3><span class="price">$1.50</span></div></article>
+          <article class="menu-item" data-search="fried egg"><div class="item-title-row"><h3>Fried Egg</h3><span class="price">$1.50</span></div></article>
+        </div>
+      </section>
+
+      <section class="menu-section" id="specialties" aria-labelledby="specialties-title">
+        <div class="section-heading">
+          <h2 id="specialties-title">House Specialties</h2>
+        </div>
+        <div class="menu-grid">
+          <article class="menu-item" data-search="grilled cheese"><div class="item-title-row"><h3>Grilled Cheese</h3><span class="price">$4.25</span></div></article>
+          <article class="menu-item" data-search="blt"><div class="item-title-row"><h3>BLT</h3><span class="price">$7.25</span></div></article>
+          <article class="menu-item" data-search="chili bowl"><div class="item-title-row"><h3>Chili Bowl</h3><span class="price">$6.25</span></div></article>
+          <article class="menu-item" data-search="grilled chicken sandwich sauteed mushrooms">
+            <div class="item-title-row"><h3>Grilled Chicken Sandwich</h3><span class="price">$10.65</span></div>
+            <p class="item-note">With sauteed mushrooms</p>
+          </article>
+          <article class="menu-item" data-search="grilled ham and cheese fries">
+            <div class="item-title-row"><h3>Grilled Ham and Cheese</h3><span class="price">$9.95</span></div>
+            <p class="item-note">With fries</p>
+          </article>
+          <article class="menu-item" data-search="philadelphia cheese steak fries">
+            <div class="item-title-row"><h3>Philadelphia Cheese Steak</h3><span class="price">$11.95</span></div>
+            <p class="item-note">With fries</p>
+          </article>
+          <article class="menu-item" data-search="philadelphia cheese chicken fries">
+            <div class="item-title-row"><h3>Philadelphia Cheese Chicken</h3><span class="price">$11.95</span></div>
+            <p class="item-note">With fries</p>
+          </article>
+          <article class="menu-item" data-search="fried chicken strips onion rings">
+            <div class="item-title-row"><h3>Fried Chicken Strips</h3><span class="price">$11.25</span></div>
+            <p class="item-note">With onion rings</p>
+          </article>
+          <article class="menu-item" data-search="blackened fish onion rings">
+            <div class="item-title-row"><h3>Blackened Fish</h3><span class="price">$12.75</span></div>
+            <p class="item-note">With onion rings</p>
+          </article>
+          <article class="menu-item" data-search="blackened chicken fries">
+            <div class="item-title-row"><h3>Blackened Chicken</h3><span class="price">$12.65</span></div>
+            <p class="item-note">With fries</p>
+          </article>
+          <article class="menu-item" data-search="soy protein burger onion rings">
+            <div class="item-title-row"><h3>Soy Protein Burger</h3><span class="price">$11.75</span></div>
+            <p class="item-note">With onion rings</p>
+          </article>
+          <article class="menu-item" data-search="texas buffalo cheeseburger fries">
+            <div class="item-title-row"><h3>Texas Buffalo Cheeseburger</h3><span class="price">$13.65</span></div>
+            <p class="item-note">With fries</p>
+          </article>
+          <article class="menu-item" data-search="turkey burger with cheese fries">
+            <div class="item-title-row"><h3>Turkey Burger with Cheese</h3><span class="price">$12.25</span></div>
+            <p class="item-note">With fries</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="menu-section" id="salads" aria-labelledby="salads-title">
+        <div class="section-heading">
+          <h2 id="salads-title">Salads</h2>
+          <p>House dressings: Ranch, Italian, Honey Mustard, Blue Cheese.</p>
+        </div>
+        <div class="menu-grid">
+          <article class="menu-item" data-search="super salad ham bacon">
+            <div class="item-title-row"><h3>Super Salad with Ham and Bacon</h3><span class="price">$10.45</span></div>
+          </article>
+          <article class="menu-item" data-search="grilled chicken salad">
+            <div class="item-title-row"><h3>Grilled Chicken Salad</h3><span class="price">$10.95</span></div>
+          </article>
+          <article class="menu-item" data-search="fried chicken salad">
+            <div class="item-title-row"><h3>Fried Chicken Salad</h3><span class="price">$10.95</span></div>
+          </article>
+        </div>
+      </section>
+
+      <section class="menu-section" id="sides" aria-labelledby="sides-title">
+        <div class="section-heading">
+          <h2 id="sides-title">Side Orders</h2>
+        </div>
+        <div class="menu-grid">
+          <article class="menu-item" data-search="fresh cut fries"><div class="item-title-row"><h3>Fresh Cut Fries</h3><span class="price">$3.20</span></div></article>
+          <article class="menu-item" data-search="spicy fries"><div class="item-title-row"><h3>Spicy Fries</h3><span class="price">$4.50</span></div></article>
+          <article class="menu-item" data-search="chili fries"><div class="item-title-row"><h3>Chili Fries</h3><span class="price">$4.70</span></div></article>
+          <article class="menu-item" data-search="fried mushrooms"><div class="item-title-row"><h3>Fried Mushrooms</h3><span class="price">$5.50</span></div></article>
+          <article class="menu-item" data-search="fried cheese sticks"><div class="item-title-row"><h3>Fried Cheese Sticks</h3><span class="price">$5.50</span></div></article>
+          <article class="menu-item" data-search="fried zucchinis"><div class="item-title-row"><h3>Fried Zucchinis</h3><span class="price">$5.00</span></div></article>
+          <article class="menu-item" data-search="onion rings"><div class="item-title-row"><h3>Onion Rings</h3><span class="price">$4.50</span></div></article>
+          <article class="menu-item" data-search="stuffed jalapenos"><div class="item-title-row"><h3>Stuffed Jalapenos</h3><span class="price">$5.20</span></div></article>
+          <article class="menu-item" data-search="sweet potato fries"><div class="item-title-row"><h3>Sweet Potato Fries</h3><span class="price">$5.00</span></div></article>
+        </div>
+      </section>
+
+      <section class="menu-section" id="drinks" aria-labelledby="drinks-title">
+        <div class="section-heading">
+          <h2 id="drinks-title">Drinks</h2>
+        </div>
+        <div class="menu-grid">
+          <article class="menu-item" data-search="regular drink tea pepsi dr pepper mountain dew root beer strawberry diet pepsi">
+            <div class="item-title-row"><h3>Regular Drink</h3><span class="price">$3.00</span></div>
+            <p class="item-note">Tea, Pepsi, Dr. Pepper, Mountain Dew, Root Beer, Strawberry, Diet Pepsi.</p>
+          </article>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <section class="contact-band" aria-labelledby="takeout-title">
+    <h2 id="takeout-title">Call for Takeout</h2>
+    <p>Takeout and catering available. Call Texas Hamburger Palace.</p>
+    <a class="call-button" href="tel:+17139815151" aria-label="Call Texas Hamburger Palace at 713-981-5151 for takeout">Call (713) 981-5151</a>
+  </section>
+
+  <footer class="site-footer">
+    <p><strong>Texas Hamburger Palace</strong> · 5757 Ranchester, Houston, Texas 77036</p>
+    <p>Corner of Harwin and Ranchester · <a href="tel:+17139815151">(713) 981-5151</a></p>
+    <p>Monday-Friday 10:30 AM-5:00 PM · Saturday 11:00 AM-4:00 PM · Sunday hours not provided</p>
+    <p>Fresh, Quality, Value, and Delicious.</p>
+  </footer>
+
+  <script>
+    const searchInput = document.querySelector("#menu-search");
+    const clearButton = document.querySelector("#clear-search");
+    const sections = [...document.querySelectorAll(".menu-section")];
+    const menuItems = [...document.querySelectorAll(".menu-item")];
+    const noResults = document.querySelector("#no-results");
+
+    function filterMenu() {
+      const query = searchInput.value.trim().toLocaleLowerCase();
+      let visibleCount = 0;
+
+      for (const item of menuItems) {
+        const searchableText = `${item.textContent} ${item.dataset.search || ""}`.toLocaleLowerCase();
+        const matches = searchableText.includes(query);
+        item.hidden = !matches;
+        if (matches) visibleCount += 1;
+      }
+
+      for (const section of sections) {
+        section.hidden = !section.querySelector(".menu-item:not([hidden])");
+      }
+
+      noResults.hidden = visibleCount > 0;
+      clearButton.hidden = query.length === 0;
+    }
+
+    searchInput.addEventListener("input", filterMenu);
+    clearButton.addEventListener("click", () => {
+      searchInput.value = "";
+      filterMenu();
+      searchInput.focus();
+    });
+  </script>
 </body>
 </html>
