@@ -1,79 +1,492 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>About Us - Texas Hamburger Palace</title>
-    <link rel="stylesheet" href="styles/styles.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About | Texas Hamburger Palace</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* Fallback & page-specific styles matching menu.html */
+    :root {
+      --crimson-dark: #7d1915;
+      --crimson: #99221c;
+      --gold: #d4a038;
+      --cream-bg: #fdf6e7;
+      --cream-panel: #f7eed9;
+      --card-bg: #ffffff;
+      --text-dark: #261b17;
+      --text-muted: #5c4d46;
+      --border-soft: #e5d8be;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--cream-bg);
+      color: var(--text-dark);
+      line-height: 1.6;
+    }
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+    }
+    .skip-link:focus {
+      position: static;
+      display: inline-block;
+      padding: 0.5rem 1rem;
+      background: var(--gold);
+      color: #000;
+    }
+
+    /* Top Navigation Bar */
+    .site-header {
+      background-color: var(--crimson-dark);
+      color: #fff;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .nav-wrap {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0.9rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      color: #fff;
+      text-decoration: none;
+      font-family: 'Fraunces', Georgia, serif;
+      font-weight: 700;
+      font-size: 1.05rem;
+      line-height: 1.15;
+    }
+
+    .brand-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1.5px solid var(--gold);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .main-nav {
+      display: flex;
+      gap: 1.5rem;
+      align-items: center;
+    }
+
+    .main-nav a {
+      color: #f4e6d8;
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: color 0.2s;
+    }
+
+    .main-nav a:hover,
+    .main-nav a.active {
+      color: var(--gold);
+    }
+
+    /* Hero Banner */
+    .hero {
+      background: radial-gradient(circle at 85% 40%, rgba(212, 160, 56, 0.16), transparent 45%),
+                  linear-gradient(135deg, #8b1d18 0%, #6f1511 100%);
+      color: #fff;
+      text-align: center;
+      padding: 3.5rem 1.5rem 4rem;
+    }
+
+    .hero-eyebrow {
+      font-size: 0.72rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #f0d7a7;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+    }
+
+    .hero h1 {
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: clamp(2.2rem, 4vw, 3.1rem);
+      font-weight: 700;
+      margin-bottom: 0.75rem;
+    }
+
+    .hero p {
+      max-width: 560px;
+      margin: 0 auto;
+      font-size: 0.98rem;
+      color: #f7ebe4;
+    }
+
+    /* Quick Jump Bar (Matches Menu Category Links) */
+    .quick-nav {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      padding: 1.25rem 1.5rem;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .quick-nav a {
+      color: var(--text-dark);
+      text-decoration: none;
+    }
+
+    .quick-nav a:hover {
+      color: var(--crimson);
+      text-decoration: underline;
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 1rem 1.5rem 4rem;
+    }
+
+    /* Highlighted Box (Matches "Combos & Specials" Container) */
+    .featured-panel {
+      background-color: var(--cream-panel);
+      border: 1px solid var(--border-soft);
+      border-radius: 14px;
+      padding: 2rem;
+      box-shadow: 0 6px 20px rgba(38, 27, 23, 0.05);
+      margin-bottom: 3rem;
+    }
+
+    /* Section Headings with Gold Rule (Matches "Burgers" Section) */
+    .section-title {
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: 1.65rem;
+      color: var(--crimson-dark);
+      padding-bottom: 0.65rem;
+      border-bottom: 2px solid var(--gold);
+      margin-bottom: 1.5rem;
+    }
+
+    .featured-panel .section-title {
+      color: var(--text-dark);
+    }
+
+    /* Card Grids (Matches Menu Item Cards) */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.25rem;
+      margin-bottom: 3rem;
+    }
+
+    .faq-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(420px, 1fr));
+      gap: 1.25rem;
+      margin-bottom: 3rem;
+    }
+
+    @media (max-width: 520px) {
+      .faq-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .card {
+      background-color: var(--card-bg);
+      border: 1px solid var(--border-soft);
+      border-radius: 10px;
+      padding: 1.4rem 1.5rem;
+      box-shadow: 0 3px 10px rgba(38, 27, 23, 0.04);
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding-bottom: 0.75rem;
+      margin-bottom: 0.85rem;
+      border-bottom: 1px solid #f0e6d2;
+    }
+
+    .card h3 {
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: 1.12rem;
+      color: var(--text-dark);
+    }
+
+    .card ul,
+    .card ol {
+      padding-left: 1.2rem;
+      color: var(--text-muted);
+      font-size: 0.94rem;
+    }
+
+    .card li {
+      margin-bottom: 0.45rem;
+    }
+
+    .card li strong {
+      color: var(--text-dark);
+    }
+
+    .card a {
+      color: var(--crimson);
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .card a:hover {
+      text-decoration: underline;
+    }
+
+    .faq-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background-color: #1f1917;
+      color: #fff;
+      font-size: 0.75rem;
+      font-weight: 700;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      margin-right: 0.5rem;
+      flex-shrink: 0;
+    }
+
+    .faq-question {
+      display: flex;
+      align-items: center;
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      padding-bottom: 0.75rem;
+      margin-bottom: 0.75rem;
+      border-bottom: 1px solid #f0e6d2;
+    }
+
+    .faq-answer {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    /* Takeout Banner & Footer (Matches Bottom of menu.html) */
+    .takeout-cta {
+      background-color: var(--crimson-dark);
+      color: #fff;
+      text-align: center;
+      padding: 2.5rem 1.5rem;
+      border-radius: 14px;
+      margin-top: 2rem;
+    }
+
+    .takeout-cta h2 {
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: 1.75rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .takeout-cta p {
+      color: #f4e6d8;
+      margin-bottom: 1.25rem;
+    }
+
+    .cta-btn {
+      display: inline-block;
+      background-color: var(--gold);
+      color: #1f1917;
+      font-weight: 700;
+      text-decoration: none;
+      padding: 0.75rem 1.6rem;
+      border-radius: 8px;
+      font-size: 0.95rem;
+    }
+
+    .cta-btn:hover {
+      background-color: #e2b14b;
+    }
+
+    .site-footer {
+      text-align: center;
+      padding: 2rem 1.5rem 3rem;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+      line-height: 1.8;
+    }
+  </style>
 </head>
 <body>
+  <a href="#main-content" class="skip-link">Skip to content</a>
 
-    <header>
-        <h1>Texas Hamburger Palace</h1>
-    </header>
+  <!-- Top Navigation Bar -->
+  <header class="site-header">
+    <div class="nav-wrap">
+      <a href="index.html" class="brand">
+        <span class="brand-icon" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#d4a038" stroke-width="2.2" stroke-linecap="round">
+            <path d="M4 10h16a6 6 0 0 0-16 0Z"/>
+            <line x1="3" y1="14" x2="21" y2="14"/>
+            <path d="M5 18h14"/>
+          </svg>
+        </span>
+        <span>Texas Hamburger<br>Palace</span>
+      </a>
+      <nav class="main-nav" aria-label="Primary Navigation">
+        <a href="index.html">Home</a>
+        <a href="menu.html">Menu</a>
+        <a href="about.html" class="active" aria-current="page">About</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+    </div>
+  </header>
 
-    <nav id="nav_menu">
-        <ul>
-            <li><a href="index.html">Home</a></li>
-            <li><a href="menu.html">Menu</a></li>
-            <li><a href="about.html" class="current">About Us</a></li>
-            <li><a href="contact.html">Contact</a></li>
-        </ul>
-    </nav>
+  <!-- Crimson Hero Header -->
+  <section class="hero">
+    <p class="hero-eyebrow">HOUSTON, TEXAS</p>
+    <h1>About Us</h1>
+    <p>Fresh, Quality, Value, and Delicious. Serving burgers, sandwiches, salads, side orders, and drinks in Houston.</p>
+  </section>
 
-    <main>
-        <article>
-            <h2>About Texas Hamburger Palace</h2>
-            <p>Texas Hamburger Palace is a restaurant in Houston, Texas offering burgers, sandwiches, salads, side orders, and drinks.</p>
+  <!-- In-Page Section Links -->
+  <nav class="quick-nav" aria-label="About Page Sections">
+    <a href="#about-story">About Us</a>
+    <a href="#details">Location, Hours &amp; Services</a>
+    <a href="#faq">Frequently Asked Questions</a>
+    <a href="#history">Texas Hamburger History</a>
+  </nav>
 
+  <main id="main-content" class="container">
+    <!-- Highlighted Overview Box -->
+    <section id="about-story" class="featured-panel">
+      <h2 class="section-title">About Texas Hamburger Palace</h2>
+      <div class="card">
+        <p>Texas Hamburger Palace is a restaurant in Houston, Texas offering burgers, sandwiches, salads, side orders, and drinks.</p>
+      </div>
+    </section>
+
+    <!-- Location, Hours & Services Grid -->
+    <section id="details">
+      <h2 class="section-title">Visit &amp; Services</h2>
+      <div class="card-grid">
+        <article class="card">
+          <div class="card-header">
             <h3>Location &amp; Contact Information</h3>
-            <ul>
-                <li><strong>Address:</strong> 5757 Ranchester, Houston, Texas 77036 (Corner of Harwin and Ranchester)</li>
-                <li><strong>Phone:</strong> (713) 981-5151</li>
-                <li><strong>Website:</strong> <a href="http://www.texashamburgerpalace.com" target="_blank">www.texashamburgerpalace.com</a></li>
-                <li><strong>Facebook:</strong> <a href="https://www.facebook.com/pages/texas-hamburger-palace/205404799478684" target="_blank">Texas Hamburger Palace on Facebook</a></li>
-            </ul>
-
-            <h3>Hours of Operation</h3>
-            <ul>
-                <li><strong>Monday through Friday:</strong> 10:30 a.m. to 5:00 p.m.</li>
-                <li><strong>Saturday:</strong> 11:00 a.m. to 4:00 p.m.</li>
-            </ul>
-
-            <h3>Frequently Asked Questions</h3>
-            <dl>
-                <dt><strong>Q: Where is Texas Hamburger Palace located?</strong></dt>
-                <dd>A: 5757 Ranchester, Houston, Texas 77036.</dd>
-
-                <dt><strong>Q: What is the phone number?</strong></dt>
-                <dd>A: (713) 981-5151.</dd>
-
-                <dt><strong>Q: Does the restaurant offer catering?</strong></dt>
-                <dd>A: Yes.</dd>
-
-                <dt><strong>Q: Does the restaurant offer takeout?</strong></dt>
-                <dd>A: Yes. Call (713) 981-5151.</dd>
-            </dl>
+          </div>
+          <ul>
+            <li><strong>Address:</strong> 5757 Ranchester, Houston, Texas 77036 (Corner of Harwin and Ranchester)</li>
+            <li><strong>Phone:</strong> <a href="tel:7139815151">(713) 981-5151</a></li>
+            <li><strong>Website:</strong> <a href="https://www.texashamburgerpalace.com" target="_blank" rel="noopener">www.texashamburgerpalace.com</a></li>
+            <li><strong>Facebook:</strong> <a href="https://www.facebook.com" target="_blank" rel="noopener">Texas Hamburger Palace on Facebook</a></li>
+          </ul>
         </article>
 
-        <aside>
+        <article class="card">
+          <div class="card-header">
+            <h3>Hours of Operation</h3>
+          </div>
+          <ul>
+            <li><strong>Monday through Friday:</strong> 10:30 a.m. to 5:00 p.m.</li>
+            <li><strong>Saturday:</strong> 11:00 a.m. to 4:00 p.m.</li>
+          </ul>
+        </article>
+
+        <article class="card">
+          <div class="card-header">
             <h3>Our Services</h3>
-            <ul>
-                <li>Takeout orders available</li>
-                <li>Catering available</li>
-            </ul>
+          </div>
+          <ul>
+            <li>Takeout orders available</li>
+            <li>Catering available</li>
+          </ul>
+        </article>
+      </div>
+    </section>
 
-            <h3>Texas Hamburger History</h3>
-            <ol>
-                <li>Texas Hamburger Day was proclaimed by Governor Bill Clements.</li>
-                <li>The proclamation recognized claims that the first hamburger was cooked in Athens, Texas by Fletcher "Old Dave" Davis and introduced at the 1904 St. Louis World's Fair.</li>
-            </ol>
-        </aside>
-    </main>
+    <!-- Frequently Asked Questions Cards -->
+    <section id="faq">
+      <h2 class="section-title">Frequently Asked Questions</h2>
+      <div class="faq-grid">
+        <article class="card">
+          <div class="faq-question">
+            <span class="faq-badge">Q</span>
+            <span>Where is Texas Hamburger Palace located?</span>
+          </div>
+          <p class="faq-answer"><strong>A:</strong> 5757 Ranchester, Houston, Texas 77036.</p>
+        </article>
 
-    <footer>
-        <p>&copy; 2026 Texas Hamburger Palace | 5757 Ranchester, Houston, TX 77036 | (713) 981-5151</p>
-    </footer>
+        <article class="card">
+          <div class="faq-question">
+            <span class="faq-badge">Q</span>
+            <span>What is the phone number?</span>
+          </div>
+          <p class="faq-answer"><strong>A:</strong> <a href="tel:7139815151">(713) 981-5151</a>.</p>
+        </article>
 
+        <article class="card">
+          <div class="faq-question">
+            <span class="faq-badge">Q</span>
+            <span>Does the restaurant offer catering?</span>
+          </div>
+          <p class="faq-answer"><strong>A:</strong> Yes.</p>
+        </article>
+
+        <article class="card">
+          <div class="faq-question">
+            <span class="faq-badge">Q</span>
+            <span>Does the restaurant offer takeout?</span>
+          </div>
+          <p class="faq-answer"><strong>A:</strong> Yes. Call <a href="tel:7139815151">(713) 981-5151</a>.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Texas Hamburger History -->
+    <section id="history">
+      <h2 class="section-title">Texas Hamburger History</h2>
+      <article class="card">
+        <ol>
+          <li>Texas Hamburger Day was proclaimed by Governor Bill Clements.</li>
+          <li>The proclamation recognized claims that the first hamburger was cooked in Athens, Texas by Fletcher "Old Dave" Davis and introduced at the 1904 St. Louis World's Fair.</li>
+        </ol>
+      </article>
+    </section>
+
+    <!-- Takeout Callout Banner -->
+    <section class="takeout-cta">
+      <h2>Call for Takeout</h2>
+      <p>Takeout and catering available. Call Texas Hamburger Palace.</p>
+      <a href="tel:7139815151" class="cta-btn">Call (713) 981-5151</a>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <p><strong>Texas Hamburger Palace</strong> &middot; 5757 Ranchester, Houston, Texas 77036</p>
+    <p>Corner of Harwin and Ranchester &middot; (713) 981-5151</p>
+    <p>Monday–Friday 10:30 AM–5:00 PM &middot; Saturday 11:00 AM–4:00 PM</p>
+    <p>Fresh, Quality, Value, and Delicious.</p>
+    <p>&copy; 2026 Texas Hamburger Palace | 5757 Ranchester, Houston, TX 77036 | (713) 981-5151</p>
+  </footer>
 </body>
 </html>
