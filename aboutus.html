@@ -77,15 +77,27 @@
       line-height: 1.15;
     }
 
-    .brand-icon {
-      width: 46px;
-      height: 46px;
+    .brand-mark {
+      display: grid;
+      width: 40px;
+      height: 40px;
+      flex: 0 0 40px;
+      align-content: center;
+      gap: 4px;
+      padding: 8px;
+      border: 2px solid var(--gold);
       border-radius: 50%;
-      border: 2.5px solid var(--gold);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
+    }
+
+    .brand-mark span {
+      display: block;
+      height: 4px;
+      border-radius: 99px;
+      background: var(--cream-bg);
+    }
+
+    .brand-mark span:nth-child(2) {
+      background: var(--gold);
     }
 
     .main-nav {
@@ -347,14 +359,8 @@
  <!-- Top Navigation Bar -->
   <header class="site-header">
     <div class="nav-wrap">
-      <a href="index.html" class="brand">
-        <span class="brand-icon" aria-hidden="true">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke-width="2.8" stroke-linecap="round">
-            <line x1="5" y1="7" x2="19" y2="7" stroke="#fdf6e7"/>
-            <line x1="5" y1="12" x2="19" y2="12" stroke="#d4a038"/>
-            <line x1="5" y1="17" x2="19" y2="17" stroke="#fdf6e7"/>
-          </svg>
-        </span>
+     <a href="index.html" class="brand">
+        <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
         <span>Texas Hamburger<br>Palace</span>
       </a>
       <nav class="main-nav" aria-label="Primary Navigation">
