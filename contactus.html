@@ -1,1 +1,572 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Contact Texas Hamburger Palace in Houston, TX. Find our address at 5757 Ranchester, phone number, hours of operation, takeout and catering info, and directions.">
+  <meta name="theme-color" content="#a62125">
+  <title>Contact Us | Texas Hamburger Palace</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --red: #a62125;
+      --red-dark: #79191d;
+      --cream: #fff5e3;
+      --cream-deep: #f3e5ca;
+      --charcoal: #25211e;
+      --muted: #685f55;
+      --gold: #d99a47;
+      --white: #fffdf8;
+      --shadow: 0 12px 30px rgb(37 33 30 / 8%);
+      font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+      scroll-behavior: smooth;
+    }
 
+    *, *::before, *::after { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--cream);
+      color: var(--charcoal);
+      line-height: 1.6;
+    }
+
+    a { color: inherit; }
+    a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+      outline: 3px solid var(--gold);
+      outline-offset: 4px;
+    }
+
+    .skip-link {
+      position: absolute;
+      z-index: 20;
+      top: 0.75rem;
+      left: 0.75rem;
+      padding: 0.7rem 1rem;
+      transform: translateY(-160%);
+      border-radius: 0.4rem;
+      background: var(--white);
+      color: var(--charcoal);
+    }
+
+    .skip-link:focus { transform: translateY(0); }
+
+    .site-header {
+      position: relative;
+      z-index: 5;
+      background: var(--red);
+      color: var(--white);
+    }
+
+    .header-inner {
+      display: flex;
+      width: min(1120px, calc(100% - 2.5rem));
+      min-height: 76px;
+      margin: auto;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.7rem;
+      color: inherit;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      line-height: 1.1;
+      text-decoration: none;
+    }
+
+    .brand-mark {
+      display: grid;
+      width: 40px;
+      height: 40px;
+      flex: 0 0 40px;
+      align-content: center;
+      gap: 4px;
+      padding: 8px;
+      border: 2px solid var(--gold);
+      border-radius: 50%;
+    }
+
+    .brand-mark span {
+      display: block;
+      height: 4px;
+      border-radius: 99px;
+      background: var(--cream);
+    }
+
+    .brand-mark span:nth-child(2) { background: var(--gold); }
+
+    .primary-nav ul {
+      display: flex;
+      margin: 0;
+      padding: 0;
+      align-items: center;
+      gap: clamp(0.9rem, 3vw, 2rem);
+      list-style: none;
+    }
+
+    .primary-nav a {
+      display: inline-block;
+      padding: 0.6rem 0;
+      color: inherit;
+      font-size: 0.95rem;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .primary-nav a:hover,
+    .primary-nav a[aria-current="page"] { color: #ffe0aa; }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: clamp(3rem, 6vw, 4.5rem) 1.25rem clamp(2.5rem, 5vw, 3.5rem);
+      background:
+        radial-gradient(ellipse at 86% 22%, rgb(217 154 71 / 22%), transparent 26rem),
+        linear-gradient(130deg, var(--red-dark), var(--red) 60%, #b8322e);
+      color: var(--white);
+      text-align: center;
+    }
+
+    .hero::after {
+      position: absolute;
+      right: -4rem;
+      bottom: -7rem;
+      width: 19rem;
+      height: 19rem;
+      border: 2px solid rgb(255 245 227 / 15%);
+      border-radius: 50%;
+      box-shadow: 0 0 0 2rem rgb(255 245 227 / 5%), 0 0 0 4rem rgb(255 245 227 / 4%);
+      content: "";
+      pointer-events: none;
+    }
+
+    .hero-inner { position: relative; z-index: 1; }
+
+    .eyebrow {
+      margin: 0 0 0.6rem;
+      color: #ffe0aa;
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+    }
+
+    h1, h2, h3, p { margin-top: 0; }
+
+    h1 {
+      margin-bottom: 0.65rem;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(2.5rem, 6vw, 4rem);
+      letter-spacing: -0.045em;
+      line-height: 1.05;
+    }
+
+    .hero p:last-child {
+      max-width: 39rem;
+      margin: 0 auto;
+      color: #fff4e8;
+      font-size: clamp(1rem, 2vw, 1.15rem);
+    }
+
+    .contact-content {
+      width: min(1120px, calc(100% - 2.5rem));
+      margin: 0 auto;
+      padding: 2.5rem 0 3.5rem;
+    }
+
+    .section-heading {
+      display: flex;
+      margin-bottom: 1.25rem;
+      align-items: end;
+      justify-content: space-between;
+      gap: 1rem;
+      border-bottom: 2px solid var(--gold);
+    }
+
+    .section-heading h2 {
+      margin: 0 0 0.6rem;
+      color: var(--red);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(1.7rem, 4vw, 2.25rem);
+      line-height: 1.15;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.25rem;
+    }
+
+    .info-card {
+      padding: 1.35rem;
+      border: 1px solid #eee1cb;
+      border-radius: 0.75rem;
+      background: var(--white);
+      box-shadow: var(--shadow);
+    }
+
+    .info-card h3 {
+      margin: 0 0 0.75rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 1px solid #f0e6d2;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.15rem;
+      color: var(--charcoal);
+    }
+
+    .info-card h4 {
+      margin: 1.15rem 0 0.45rem;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1rem;
+      color: var(--red-dark);
+    }
+
+    .info-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    .info-list li {
+      margin-bottom: 0.5rem;
+    }
+
+    .info-list strong {
+      color: var(--charcoal);
+    }
+
+    .info-list a {
+      color: var(--red);
+      font-weight: 700;
+      text-underline-offset: 0.18em;
+    }
+
+    .hours-list {
+      margin: 0;
+    }
+
+    .hours-list div {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.25rem 1rem;
+      padding: 0.45rem 0;
+      border-bottom: 1px solid #eee1cb;
+      font-size: 0.94rem;
+    }
+
+    .hours-list dt {
+      font-weight: 700;
+      color: var(--charcoal);
+    }
+
+    .hours-list dd {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .service-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 0.4rem;
+    }
+
+    .service-pill {
+      padding: 0.35rem 0.75rem;
+      border: 1px solid var(--gold);
+      border-radius: 99px;
+      background: #fff8e9;
+      color: var(--charcoal);
+      font-size: 0.86rem;
+      font-weight: 700;
+    }
+
+    .map-frame {
+      margin-top: 1.15rem;
+      border: 1px solid #e4d3b6;
+      border-radius: 0.75rem;
+      overflow: hidden;
+    }
+
+    .map-frame iframe {
+      display: block;
+      width: 100%;
+      height: 220px;
+      border: 0;
+    }
+
+    .form-intro {
+      margin-bottom: 1rem;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .form-intro a {
+      color: var(--red);
+      font-weight: 700;
+    }
+
+    .field {
+      margin-bottom: 0.95rem;
+    }
+
+    .field label {
+      display: block;
+      margin-bottom: 0.35rem;
+      color: var(--charcoal);
+      font-size: 0.9rem;
+      font-weight: 800;
+    }
+
+    .field input,
+    .field select,
+    .field textarea {
+      width: 100%;
+      padding: 0.65rem 0.85rem;
+      border: 1px solid #cbbba2;
+      border-radius: 0.55rem;
+      background: var(--cream);
+      color: var(--charcoal);
+      font: inherit;
+    }
+
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus {
+      background: var(--white);
+      border-color: var(--red);
+    }
+
+    .submit-btn {
+      display: inline-block;
+      padding: 0.8rem 1.35rem;
+      border: 2px solid var(--red);
+      border-radius: 99px;
+      background: var(--red);
+      color: var(--white);
+      font: inherit;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .submit-btn:hover {
+      background: var(--red-dark);
+      border-color: var(--red-dark);
+    }
+
+    .form-status {
+      margin: 0.85rem 0 0;
+      color: var(--red-dark);
+      font-size: 0.92rem;
+      font-weight: 700;
+    }
+
+    .contact-band {
+      padding: 2.5rem 1.25rem;
+      background: var(--charcoal);
+      color: var(--white);
+      text-align: center;
+    }
+
+    .contact-band h2 {
+      margin-bottom: 0.35rem;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(1.7rem, 4vw, 2.25rem);
+    }
+
+    .contact-band p { margin-bottom: 1rem; color: #eee1ce; }
+
+    .call-button {
+      display: inline-block;
+      padding: 0.8rem 1.2rem;
+      border: 2px solid var(--gold);
+      border-radius: 99px;
+      background: var(--gold);
+      color: var(--charcoal);
+      font-weight: 800;
+      text-decoration: none;
+    }
+
+    .call-button:hover { background: transparent; color: var(--white); }
+
+    .site-footer {
+      padding: 1.3rem 1.25rem;
+      background: #171513;
+      color: #e8ddcf;
+      text-align: center;
+      font-size: 0.85rem;
+    }
+
+    .site-footer p { margin: 0.25rem 0; }
+    .site-footer a { color: #ffe0aa; }
+
+    @media (max-width: 820px) {
+      .contact-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 600px) {
+      .header-inner {
+        width: min(100% - 1.5rem, 1120px);
+        min-height: auto;
+        padding: 0.8rem 0;
+        flex-direction: column;
+        gap: 0.5rem;
+      }
+
+      .brand { font-size: 1rem; }
+      .brand-mark { width: 34px; height: 34px; flex-basis: 34px; }
+      .primary-nav { width: 100%; }
+      .primary-nav ul { justify-content: center; gap: clamp(0.8rem, 5vw, 1.5rem); }
+      .primary-nav a { padding: 0.35rem 0; font-size: 0.88rem; }
+      .contact-content { width: calc(100% - 1.5rem); }
+      .info-card { padding: 1rem; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="home.html" aria-label="Texas Hamburger Palace home">
+        <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+        <span>Texas Hamburger<br>Palace</span>
+      </a>
+      <nav class="primary-nav" aria-label="Main navigation">
+        <ul>
+          <li><a href="home.html">Home</a></li>
+          <li><a href="menu.html">Menu</a></li>
+          <li><a href="aboutus.html">About</a></li>
+          <li><a href="contactus.html" aria-current="page">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero" aria-labelledby="page-title">
+    <div class="hero-inner">
+      <p class="eyebrow">Houston, Texas</p>
+      <h1 id="page-title">Contact Us</h1>
+      <p>Visit us at the corner of Harwin and Ranchester, call ahead for takeout, or reach out about catering.</p>
+    </div>
+  </section>
+
+  <main id="main-content" class="contact-content">
+    <div class="section-heading">
+      <h2>Location, Hours &amp; Inquiries</h2>
+    </div>
+
+    <div class="contact-grid">
+      <section class="info-card" aria-label="Restaurant Location and Hours">
+        <h3>Visit &amp; Reach Out</h3>
+        <ul class="info-list">
+          <li><strong>Address:</strong> 5757 Ranchester, Houston, TX 77036</li>
+          <li><strong>Landmark:</strong> Corner of Harwin and Ranchester</li>
+          <li><strong>Phone:</strong> <a href="tel:+17139815151">(713) 981-5151</a></li>
+          <li><strong>Website:</strong> <a href="https://www.texashamburgerpalace.com" target="_blank" rel="noopener">www.texashamburgerpalace.com</a></li>
+          <li><strong>Facebook:</strong> <a href="https://www.facebook.com/pages/texas-hamburger-palace/205404799478684" target="_blank" rel="noopener">Texas Hamburger Palace on Facebook</a></li>
+        </ul>
+
+        <h4>Hours of Operation</h4>
+        <dl class="hours-list">
+          <div><dt>Monday – Friday</dt><dd>10:30 a.m. – 5:00 p.m.</dd></div>
+          <div><dt>Saturday</dt><dd>11:00 a.m. – 4:00 p.m.</dd></div>
+        </dl>
+
+        <h4>Services</h4>
+        <div class="service-pills">
+          <span class="service-pill">Takeout Available</span>
+          <span class="service-pill">Catering Available</span>
+        </div>
+
+        <div class="map-frame">
+          <iframe
+            title="Map to Texas Hamburger Palace at 5757 Ranchester, Houston, TX 77036"
+            src="https://www.google.com/maps?q=5757+Ranchester,+Houston,+TX+77036&output=embed"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade">
+          </iframe>
+        </div>
+      </section>
+
+      <section class="info-card" aria-label="Contact Form">
+        <h3>Send Us a Message</h3>
+        <p class="form-intro">
+          Have a question about menu items, ingredients, takeout, or catering? Send a message below or call <a href="tel:+17139815151">(713) 981-5151</a>.
+        </p>
+
+        <form id="contact-form">
+          <div class="field">
+            <label for="name">Name</label>
+            <input id="name" name="name" type="text" required placeholder="Your full name">
+          </div>
+
+          <div class="field">
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" required placeholder="you@example.com">
+          </div>
+
+          <div class="field">
+            <label for="topic">Topic</label>
+            <select id="topic" name="topic">
+              <option value="General Question">General Question</option>
+              <option value="Takeout & Catering">Takeout &amp; Catering</option>
+              <option value="Menu & Ingredients">Menu &amp; Ingredients</option>
+              <option value="Hours & Location">Hours &amp; Location</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="message">Message</label>
+            <textarea id="message" name="message" rows="5" required placeholder="How can we help you?"></textarea>
+          </div>
+
+          <button class="submit-btn" type="submit">Send Message</button>
+          <p id="form-status" class="form-status" role="status" aria-live="polite"></p>
+        </form>
+      </section>
+    </div>
+  </main>
+
+  <section class="contact-band" aria-labelledby="takeout-title">
+    <h2 id="takeout-title">Call for Takeout</h2>
+    <p>Takeout and catering available. Call Texas Hamburger Palace.</p>
+    <a class="call-button" href="tel:+17139815151" aria-label="Call Texas Hamburger Palace at 713-981-5151 for takeout">Call (713) 981-5151</a>
+  </section>
+
+  <footer class="site-footer">
+    <p><strong>Texas Hamburger Palace</strong> · 5757 Ranchester, Houston, Texas 77036</p>
+    <p>Corner of Harwin and Ranchester · <a href="tel:+17139815151">(713) 981-5151</a></p>
+    <p>Monday–Friday 10:30 AM–5:00 PM · Saturday 11:00 AM–4:00 PM</p>
+    <p>Fresh, Quality, Value, and Delicious.</p>
+    <p>&copy; 2026 Texas Hamburger Palace | 5757 Ranchester, Houston, TX 77036 | (713) 981-5151</p>
+  </footer>
+
+  <script>
+    document.getElementById('contact-form').addEventListener('submit', function (event) {
+      event.preventDefault();
+      document.getElementById('form-status').textContent =
+        'Thank you for reaching out! For immediate takeout orders or catering inquiries, please call (713) 981-5151.';
+      this.reset();
+    });
+  </script>
+</body>
+</html>
