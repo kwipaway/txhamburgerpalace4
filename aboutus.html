@@ -51,53 +51,29 @@
     .site-header {
       background-color: var(--crimson);
       color: #fff;
-      border-bottom: 1px solid rgba(0, 0, 0, 0.15);
     }
 
     .nav-wrap {
-      max-width: 1120px;
+      width: min(1120px, calc(100% - 2.5rem));
+      min-height: 76px;
       margin: 0 auto;
-      padding: 1.15rem 1.5rem;
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
-      gap: 1rem;
+      gap: 1.5rem;
     }
 
     .brand {
-      display: flex;
+      display: inline-flex;
       align-items: center;
-      gap: 0.9rem;
+      gap: 0.7rem;
       color: #fff;
       text-decoration: none;
       font-family: 'Fraunces', Georgia, serif;
       font-weight: 700;
-      font-size: 1.35rem;
-      line-height: 1.15;
-    }
-
-    .brand-mark {
-      display: grid;
-      width: 40px;
-      height: 40px;
-      flex: 0 0 40px;
-      align-content: center;
-      gap: 4px;
-      padding: 8px;
-      border: 2px solid var(--gold);
-      border-radius: 50%;
-    }
-
-    .brand-mark span {
-      display: block;
-      height: 4px;
-      border-radius: 99px;
-      background: var(--cream-bg);
-    }
-
-    .brand-mark span:nth-child(2) {
-      background: var(--gold);
+      font-size: 1.1rem;
+      line-height: 1.1;
     }
 
     .main-nav {
@@ -126,34 +102,57 @@
 
     /* Hero Banner */
     .hero {
-      background: radial-gradient(circle at 85% 40%, rgba(212, 160, 56, 0.16), transparent 45%),
-                  linear-gradient(135deg, #8b1d18 0%, #6f1511 100%);
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse at 86% 22%, rgba(217, 154, 71, 0.22), transparent 26rem),
+        linear-gradient(130deg, var(--crimson-dark), var(--crimson) 60%, #b8322e);
       color: #fff;
       text-align: center;
-      padding: 3.5rem 1.5rem 4rem;
+      padding: clamp(3rem, 6vw, 4.5rem) 1.25rem clamp(2.5rem, 5vw, 3.5rem);
+    }
+
+    .hero::after {
+      position: absolute;
+      right: -4rem;
+      bottom: -7rem;
+      width: 19rem;
+      height: 19rem;
+      border: 2px solid rgba(255, 245, 227, 0.15);
+      border-radius: 50%;
+      box-shadow: 0 0 0 2rem rgba(255, 245, 227, 0.05), 0 0 0 4rem rgba(255, 245, 227, 0.04);
+      content: "";
+      pointer-events: none;
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 1;
     }
 
     .hero-eyebrow {
-      font-size: 0.72rem;
-      letter-spacing: 0.16em;
+      font-size: 0.78rem;
+      letter-spacing: 0.2em;
       text-transform: uppercase;
-      color: #f0d7a7;
-      font-weight: 600;
-      margin-bottom: 0.5rem;
+      color: #ffe0aa;
+      font-weight: 800;
+      margin-bottom: 0.6rem;
     }
 
     .hero h1 {
       font-family: 'Fraunces', Georgia, serif;
-      font-size: clamp(2.2rem, 4vw, 3.1rem);
+      font-size: clamp(2.5rem, 6vw, 4rem);
       font-weight: 700;
-      margin-bottom: 0.75rem;
+      letter-spacing: -0.045em;
+      line-height: 1.05;
+      margin-bottom: 0.65rem;
     }
 
-    .hero p {
-      max-width: 560px;
+    .hero p:last-child {
+      max-width: 39rem;
       margin: 0 auto;
-      font-size: 0.98rem;
-      color: #f7ebe4;
+      font-size: clamp(1rem, 2vw, 1.15rem);
+      color: #fff4e8;
     }
 
     /* Quick Jump Bar (Matches Menu Category Links) */
@@ -374,9 +373,11 @@
 
   <!-- Crimson Hero Header -->
   <section class="hero">
-    <p class="hero-eyebrow">HOUSTON, TEXAS</p>
-    <h1>About Us</h1>
-    <p>Fresh, Quality, Value, and Delicious. Serving burgers, sandwiches, salads, side orders, and drinks in Houston.</p>
+    <div class="hero-inner">
+      <p class="hero-eyebrow">HOUSTON, TEXAS</p>
+      <h1>About Us</h1>
+      <p>Fresh, Quality, Value, and Delicious. Serving burgers, sandwiches, salads, side orders, and drinks in Houston.</p>
+    </div>
   </section>
 
   <!-- In-Page Section Links -->
