@@ -244,6 +244,50 @@
       box-shadow: var(--shadow);
     }
 
+    /* Photo Gallery Cards */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.25rem;
+      margin-bottom: 3rem;
+    }
+
+    .photo-card {
+      margin: 0;
+      background-color: var(--white);
+      border: 1px solid #eee1cb;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .photo-card img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      border-bottom: 3px solid var(--gold);
+    }
+
+    .photo-card figcaption {
+      padding: 1rem 1.25rem 1.2rem;
+    }
+
+    .photo-card h3 {
+      margin: 0 0 0.3rem;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.05rem;
+      color: var(--charcoal);
+    }
+
+    .photo-card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
     .card-header {
       display: flex;
       justify-content: space-between;
@@ -397,6 +441,7 @@
 
   <nav class="quick-nav" aria-label="About Page Sections">
     <a href="#about-story">About Us</a>
+    <a href="#gallery">Inside the Palace</a>
     <a href="#details">Location, Hours &amp; Services</a>
     <a href="#faq">Frequently Asked Questions</a>
     <a href="#history">Texas Hamburger History</a>
@@ -407,6 +452,35 @@
       <h2 class="section-title">About Texas Hamburger Palace</h2>
       <div class="card">
         <p style="margin:0;">Texas Hamburger Palace is a restaurant in Houston, Texas offering burgers, sandwiches, salads, side orders, and drinks.</p>
+      </div>
+    </section>
+
+    <section id="gallery" aria-labelledby="gallery-heading">
+      <h2 id="gallery-heading" class="section-title">Inside the Palace</h2>
+      <div class="gallery-grid">
+        <figure class="photo-card">
+          <img src="images/order-counter.jpg" alt="Texas Hamburger Palace front order counter with handwritten chalkboard menu and neon signs" loading="lazy">
+          <figcaption>
+            <h3>The Order Counter</h3>
+            <p>Walk up to our wood-paneled counter and pick from our classic chalkboard burger and combo menu.</p>
+          </figcaption>
+        </figure>
+
+        <figure class="photo-card">
+          <img src="images/dining-room.jpg" alt="Spacious wood-paneled dining room at Texas Hamburger Palace with classic wooden tables and vintage signs" loading="lazy">
+          <figcaption>
+            <h3>Our Dining Room</h3>
+            <p>Plenty of room for lunch breaks, family meals, and regulars in our laid-back Houston dining room.</p>
+          </figcaption>
+        </figure>
+
+        <figure class="photo-card">
+          <img src="images/wall-decor.jpg" alt="Vintage Texas memorabilia, neon signs, and high-top seating along the wood wall at Texas Hamburger Palace" loading="lazy">
+          <figcaption>
+            <h3>Classic Texas Atmosphere</h3>
+            <p>Surrounded by vintage neon signs, local Houston clippings, and classic memorabilia collected over the years.</p>
+          </figcaption>
+        </figure>
       </div>
     </section>
 
