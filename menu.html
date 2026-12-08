@@ -347,6 +347,16 @@
       box-shadow: var(--shadow);
     }
 
+    .menu-photo {
+      display: block;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      margin: 0 0 0.8rem;
+      border-radius: 0.5rem;
+      background: var(--cream-deep);
+      object-fit: cover;
+    }
+
     .menu-item[hidden], .menu-section[hidden] { display: none; }
 
     .item-title-row {
@@ -463,13 +473,50 @@
     }
 
     .dressing-tags li {
+      display: flex;
+      width: min(120px, calc(50% - 0.25rem));
       padding: 0.35rem 0.75rem;
+      flex-direction: column;
+      align-items: center;
       border: 1px solid var(--gold);
-      border-radius: 99px;
+      border-radius: 0.65rem;
       background: #fff8e9;
       color: var(--charcoal);
       font-size: 0.88rem;
       font-weight: 700;
+      text-align: center;
+    }
+
+    .dressing-tags .menu-photo {
+      margin-bottom: 0.4rem;
+      border-radius: 0.4rem;
+    }
+
+    .beverage-grid {
+      display: grid;
+      margin: 1rem 0 0;
+      padding: 0;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0.6rem;
+      list-style: none;
+    }
+
+    .beverage-option {
+      display: flex;
+      min-width: 0;
+      padding: 0.55rem;
+      flex-direction: column;
+      border: 1px solid #eee1cb;
+      border-radius: 0.6rem;
+      background: #fffaf0;
+      font-size: 0.88rem;
+      font-weight: 700;
+      text-align: center;
+    }
+
+    .beverage-option .menu-photo {
+      margin-bottom: 0.4rem;
+      border-radius: 0.4rem;
     }
 
     .no-results {
@@ -544,6 +591,7 @@
       .menu-grid, .combo-grid { grid-template-columns: 1fr; gap: 0.7rem; }
       .menu-item { min-height: 0; padding: 1rem; }
       .combos-section { padding: 1rem; }
+      .beverage-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -815,7 +863,15 @@
         <div class="menu-grid">
           <article class="menu-item" data-search="regular drink tea pepsi dr pepper mountain dew root beer strawberry diet pepsi">
             <div class="item-title-row"><h3>Regular Drink</h3><span class="price">$3.00</span></div>
-            <p class="item-note">Tea, Pepsi, Dr. Pepper, Mountain Dew, Root Beer, Strawberry, Diet Pepsi.</p>
+            <ul class="beverage-grid" aria-label="Available drink options">
+              <li class="beverage-option">Tea</li>
+              <li class="beverage-option">Pepsi</li>
+              <li class="beverage-option">Dr. Pepper</li>
+              <li class="beverage-option">Mountain Dew</li>
+              <li class="beverage-option">Root Beer</li>
+              <li class="beverage-option">Strawberry</li>
+              <li class="beverage-option">Diet Pepsi</li>
+            </ul>
           </article>
         </div>
       </section>
@@ -862,7 +918,7 @@
   <footer class="site-footer">
     <p><strong>Texas Hamburger Palace</strong> · 5757 Ranchester, Houston, Texas 77036</p>
     <p>Corner of Harwin and Ranchester · <a href="tel:+17139815151">(713) 981-5151</a></p>
-    <p>Monday-Friday 10:30 AM-5:00 PM · Saturday 11:00 AM-4:00 PM</p>
+    <p>Monday-Friday 10:30 AM-5:00 PM · Saturday 11:00 AM-4:00 PM · Closed Sundays </p>
     <p>Fresh, Quality, Value, and Delicious.</p>
   </footer>
 
@@ -905,6 +961,81 @@
       filterMenu();
       searchInput.focus();
     });
+
+    const placeholderPhoto = new URL("images/menu/placeholder.svg", document.baseURI).href;
+    function slugifyPhotoName(name) {
+      return name.normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .toLocaleLowerCase()
+        .replace(/&/g, " and ")
+        .replace(/[^a-z0-9]+/g, "-")
+        .replace(/^-|-$/g, "");
+    }
+
+    async function loadAvailablePhoto(image) {
+      try {
+        const response = await fetch(image.dataset.photoSrc, { method: "HEAD" });
+        if (!response.ok) return;
+        image.dataset.loadingPhoto = "true";
+        image.src = image.dataset.photoSrc;
+      } catch (error) {
+        if (error instanceof TypeError) return;
+        throw error;
+      }
+    }
+
+    const photoObserver = "IntersectionObserver" in window
+      ? new IntersectionObserver(entries => {
+          for (const entry of entries) {
+            if (!entry.isIntersecting) continue;
+            photoObserver.unobserve(entry.target);
+            void loadAvailablePhoto(entry.target);
+          }
+        }, { rootMargin: "200px" })
+      : null;
+
+    function addPhotoSpot(element, name, prefix = "") {
+      const image = document.createElement("img");
+      const filename = `${prefix}${slugifyPhotoName(name)}.webp`;
+      image.className = "menu-photo";
+      image.alt = "";
+      image.loading = "lazy";
+      image.decoding = "async";
+      image.src = placeholderPhoto;
+      image.dataset.photoFilename = filename;
+      image.dataset.photoSrc = `images/menu/${filename}`;
+      image.dataset.photoAlt = `Photo of ${name} at Texas Hamburger Palace`;
+      image.addEventListener("load", () => {
+        if (image.dataset.loadingPhoto !== "true") return;
+        image.dataset.loadingPhoto = "false";
+        image.alt = image.dataset.photoAlt;
+      });
+      image.addEventListener("error", () => {
+        if (image.dataset.loadingPhoto !== "true") return;
+        image.dataset.loadingPhoto = "false";
+        image.alt = "";
+        image.src = placeholderPhoto;
+      });
+      element.insertBefore(image, element.firstChild);
+      if (photoObserver) photoObserver.observe(image);
+      else {
+        void loadAvailablePhoto(image);
+      }
+    }
+
+    for (const item of document.querySelectorAll(".menu-item")) {
+      if (item.closest("#drinks")) continue;
+      const name = item.querySelector("h3")?.textContent.trim();
+      if (name) addPhotoSpot(item, name);
+    }
+
+    for (const option of document.querySelectorAll(".beverage-option")) {
+      addPhotoSpot(option, option.textContent.trim(), "drink-");
+    }
+
+    for (const dressing of document.querySelectorAll(".dressing-tags li")) {
+      addPhotoSpot(dressing, dressing.textContent.trim(), "house-dressing-");
+    }
   </script>
 </body>
 </html>
