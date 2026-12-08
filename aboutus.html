@@ -5,58 +5,61 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>About | Texas Hamburger Palace</title>
   <style>
-    /* Fallback & page-specific styles matching menu.html */
     :root {
-      --crimson-dark: #7d1915;
-      --crimson: #99221c;
-      --gold: #d4a038;
-      --cream-bg: #fdf6e7;
-      --cream-panel: #f7eed9;
-      --card-bg: #ffffff;
-      --text-dark: #261b17;
-      --text-muted: #5c4d46;
-      --border-soft: #e5d8be;
+      color-scheme: light;
+      --red: #a62125;
+      --red-dark: #79191d;
+      --cream: #fff5e3;
+      --cream-deep: #f3e5ca;
+      --charcoal: #25211e;
+      --muted: #685f55;
+      --gold: #d99a47;
+      --white: #fffdf8;
+      --shadow: 0 12px 30px rgb(37 33 30 / 8%);
+      font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+      scroll-behavior: smooth;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    * { box-sizing: border-box; }
 
     body {
-      font-family: "Trebuchet MS", "Segoe UI", sans-serif;
-      background-color: var(--cream-bg);
-      color: var(--text-dark);
+      margin: 0;
+      background: var(--cream);
+      color: var(--charcoal);
       line-height: 1.6;
     }
 
+    a { color: inherit; }
+
     .skip-link {
       position: absolute;
-      left: -9999px;
-    }
-    .skip-link:focus {
-      position: static;
-      display: inline-block;
-      padding: 0.5rem 1rem;
-      background: var(--gold);
-      color: #000;
+      z-index: 20;
+      top: 0.75rem;
+      left: 0.75rem;
+      padding: 0.7rem 1rem;
+      transform: translateY(-160%);
+      border-radius: 0.4rem;
+      background: var(--white);
+      color: var(--charcoal);
     }
 
-    /* Top Navigation Bar */
+    .skip-link:focus { transform: translateY(0); }
+
+    /* EXACT Header & Nav from menu.html */
     .site-header {
-      background-color: var(--crimson);
-      color: #fff;
+      position: relative;
+      z-index: 5;
+      background: var(--red);
+      color: var(--white);
     }
 
-    .nav-wrap {
+    .header-inner {
+      display: flex;
       width: min(1120px, calc(100% - 2.5rem));
       min-height: 76px;
-      margin: 0 auto;
-      display: flex;
-      justify-content: space-between;
+      margin: auto;
       align-items: center;
-      flex-wrap: wrap;
+      justify-content: space-between;
       gap: 1.5rem;
     }
 
@@ -64,12 +67,12 @@
       display: inline-flex;
       align-items: center;
       gap: 0.7rem;
-      color: #fff;
-      text-decoration: none;
+      color: inherit;
       font-family: Georgia, "Times New Roman", serif;
-      font-weight: 700;
       font-size: 1.1rem;
+      font-weight: 700;
       line-height: 1.1;
+      text-decoration: none;
     }
 
     .brand-mark {
@@ -88,42 +91,42 @@
       display: block;
       height: 4px;
       border-radius: 99px;
-      background: var(--cream-bg);
+      background: var(--cream);
     }
 
-    .brand-mark span:nth-child(2) {
-      background: var(--gold);
-    }
+    .brand-mark span:nth-child(2) { background: var(--gold); }
 
-    .main-nav {
+    .primary-nav ul {
       display: flex;
-      gap: 2rem;
+      margin: 0;
+      padding: 0;
       align-items: center;
+      gap: clamp(0.9rem, 3vw, 2rem);
+      list-style: none;
     }
 
-    .main-nav a {
-      color: #fff;
-      text-decoration: none;
+    .primary-nav a {
+      display: inline-block;
+      padding: 0.6rem 0;
+      color: inherit;
       font-size: 0.95rem;
       font-weight: 700;
-      transition: color 0.2s;
+      text-decoration: none;
     }
 
-    .main-nav a:hover,
-    .main-nav a.active {
-      color: #ffe0aa;
-    }
+    .primary-nav a:hover,
+    .primary-nav a[aria-current="page"] { color: #ffe0aa; }
 
-    /* Hero Banner */
+    /* EXACT Hero Banner from menu.html */
     .hero {
       position: relative;
       overflow: hidden;
-      background:
-        radial-gradient(ellipse at 86% 22%, rgba(217, 154, 71, 0.22), transparent 26rem),
-        linear-gradient(130deg, var(--crimson-dark), var(--crimson) 60%, #b8322e);
-      color: #fff;
-      text-align: center;
       padding: clamp(3rem, 6vw, 4.5rem) 1.25rem clamp(2.5rem, 5vw, 3.5rem);
+      background:
+        radial-gradient(ellipse at 86% 22%, rgb(217 154 71 / 22%), transparent 26rem),
+        linear-gradient(130deg, var(--red-dark), var(--red) 60%, #b8322e);
+      color: var(--white);
+      text-align: center;
     }
 
     .hero::after {
@@ -132,44 +135,42 @@
       bottom: -7rem;
       width: 19rem;
       height: 19rem;
-      border: 2px solid rgba(255, 245, 227, 0.15);
+      border: 2px solid rgb(255 245 227 / 15%);
       border-radius: 50%;
-      box-shadow: 0 0 0 2rem rgba(255, 245, 227, 0.05), 0 0 0 4rem rgba(255, 245, 227, 0.04);
+      box-shadow: 0 0 0 2rem rgb(255 245 227 / 5%), 0 0 0 4rem rgb(255 245 227 / 4%);
       content: "";
       pointer-events: none;
     }
 
-    .hero-inner {
-      position: relative;
-      z-index: 1;
-    }
+    .hero-inner { position: relative; z-index: 1; }
 
-    .hero-eyebrow {
+    .eyebrow {
+      margin: 0 0 0.6rem;
+      color: #ffe0aa;
       font-size: 0.78rem;
+      font-weight: 800;
       letter-spacing: 0.2em;
       text-transform: uppercase;
-      color: #ffe0aa;
-      font-weight: 800;
-      margin-bottom: 0.6rem;
     }
 
-    .hero h1 {
+    h1, h2, h3, p { margin-top: 0; }
+
+    h1 {
+      margin-bottom: 0.65rem;
       font-family: Georgia, "Times New Roman", serif;
       font-size: clamp(2.5rem, 6vw, 4rem);
-      font-weight: 700;
       letter-spacing: -0.045em;
       line-height: 1.05;
-      margin-bottom: 0.65rem;
     }
 
     .hero p:last-child {
       max-width: 39rem;
       margin: 0 auto;
-      font-size: clamp(1rem, 2vw, 1.15rem);
       color: #fff4e8;
+      font-size: clamp(1rem, 2vw, 1.15rem);
     }
 
-    /* Quick Jump Bar (Matches Menu Category Links) */
+    /* Quick Jump Bar */
     .quick-nav {
       display: flex;
       justify-content: center;
@@ -181,47 +182,42 @@
     }
 
     .quick-nav a {
-      color: var(--text-dark);
+      color: var(--charcoal);
       text-decoration: none;
     }
 
     .quick-nav a:hover {
-      color: var(--crimson);
+      color: var(--red);
       text-decoration: underline;
     }
 
-    /* Main Container */
+    /* Main Container & Cards */
     .container {
       max-width: 1020px;
       margin: 0 auto;
       padding: 1rem 1.5rem 4rem;
     }
 
-    /* Highlighted Box (Matches "Combos & Specials" Container) */
     .featured-panel {
-      background-color: var(--cream-panel);
-      border: 1px solid var(--border-soft);
+      background-color: var(--cream-deep);
+      border: 1px solid #e5d8be;
       border-radius: 14px;
       padding: 2rem;
-      box-shadow: 0 6px 20px rgba(38, 27, 23, 0.05);
+      box-shadow: var(--shadow);
       margin-bottom: 3rem;
     }
 
-    /* Section Headings with Gold Rule (Matches "Burgers" Section) */
     .section-title {
       font-family: Georgia, "Times New Roman", serif;
       font-size: 1.65rem;
-      color: var(--crimson-dark);
+      color: var(--red);
       padding-bottom: 0.65rem;
       border-bottom: 2px solid var(--gold);
       margin-bottom: 1.5rem;
     }
 
-    .featured-panel .section-title {
-      color: var(--text-dark);
-    }
+    .featured-panel .section-title { color: var(--charcoal); }
 
-    /* Card Grids (Matches Menu Item Cards) */
     .card-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
@@ -237,17 +233,15 @@
     }
 
     @media (max-width: 520px) {
-      .faq-grid {
-        grid-template-columns: 1fr;
-      }
+      .faq-grid { grid-template-columns: 1fr; }
     }
 
     .card {
-      background-color: var(--card-bg);
-      border: 1px solid var(--border-soft);
+      background-color: var(--white);
+      border: 1px solid #eee1cb;
       border-radius: 10px;
       padding: 1.4rem 1.5rem;
-      box-shadow: 0 3px 10px rgba(38, 27, 23, 0.04);
+      box-shadow: var(--shadow);
     }
 
     .card-header {
@@ -260,44 +254,38 @@
     }
 
     .card h3 {
+      margin: 0;
       font-family: Georgia, "Times New Roman", serif;
       font-size: 1.12rem;
-      color: var(--text-dark);
+      color: var(--charcoal);
     }
 
-    .card ul,
-    .card ol {
+    .card ul, .card ol {
+      margin: 0;
       padding-left: 1.2rem;
-      color: var(--text-muted);
+      color: var(--muted);
       font-size: 0.94rem;
     }
 
-    .card li {
-      margin-bottom: 0.45rem;
-    }
-
-    .card li strong {
-      color: var(--text-dark);
-    }
+    .card li { margin-bottom: 0.45rem; }
+    .card li strong { color: var(--charcoal); }
 
     .card a {
-      color: var(--crimson);
+      color: var(--red);
       font-weight: 700;
       text-decoration: none;
     }
 
-    .card a:hover {
-      text-decoration: underline;
-    }
+    .card a:hover { text-decoration: underline; }
 
     .faq-badge {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      background-color: #1f1917;
-      color: #fff;
+      background-color: var(--charcoal);
+      color: #ffe0aa;
       font-size: 0.75rem;
-      font-weight: 700;
+      font-weight: 800;
       width: 24px;
       height: 24px;
       border-radius: 50%;
@@ -317,84 +305,96 @@
     }
 
     .faq-answer {
-      color: var(--text-muted);
+      margin: 0;
+      color: var(--muted);
       font-size: 0.95rem;
     }
 
-    /* Takeout Banner & Footer (Matches Bottom of menu.html) */
-    .takeout-cta {
-      background-color: var(--crimson-dark);
-      color: #fff;
+    /* Takeout Banner & Footer (Matches menu.html) */
+    .contact-band {
+      padding: 2.5rem 1.25rem;
+      background: var(--charcoal);
+      color: var(--white);
       text-align: center;
-      padding: 2.5rem 1.5rem;
-      border-radius: 14px;
-      margin-top: 2rem;
     }
 
-    .takeout-cta h2 {
+    .contact-band h2 {
+      margin-bottom: 0.35rem;
       font-family: Georgia, "Times New Roman", serif;
-      font-size: 1.75rem;
-      margin-bottom: 0.4rem;
+      font-size: clamp(1.7rem, 4vw, 2.25rem);
     }
 
-    .takeout-cta p {
-      color: #f4e6d8;
-      margin-bottom: 1.25rem;
-    }
+    .contact-band p { margin-bottom: 1rem; color: #eee1ce; }
 
-    .cta-btn {
+    .call-button {
       display: inline-block;
-      background-color: var(--gold);
-      color: #1f1917;
+      padding: 0.8rem 1.2rem;
+      border: 2px solid var(--gold);
+      border-radius: 99px;
+      background: var(--gold);
+      color: var(--charcoal);
       font-weight: 800;
       text-decoration: none;
-      padding: 0.75rem 1.6rem;
-      border-radius: 99px;
-      font-size: 0.95rem;
     }
 
-    .cta-btn:hover {
-      background-color: #e2b14b;
-    }
+    .call-button:hover { background: transparent; color: var(--white); }
 
     .site-footer {
+      padding: 1.3rem 1.25rem;
+      background: #171513;
+      color: #e8ddcf;
       text-align: center;
-      padding: 2rem 1.5rem 3rem;
-      color: var(--text-muted);
       font-size: 0.85rem;
-      line-height: 1.8;
+    }
+
+    .site-footer p { margin: 0.25rem 0; }
+    .site-footer a { color: #ffe0aa; }
+
+    @media (max-width: 600px) {
+      .header-inner {
+        width: min(100% - 1.5rem, 1120px);
+        min-height: auto;
+        padding: 0.8rem 0;
+        flex-direction: column;
+        gap: 0.5rem;
+      }
+
+      .brand { font-size: 1rem; }
+      .brand-mark { width: 34px; height: 34px; flex-basis: 34px; }
+      .primary-nav { width: 100%; }
+      .primary-nav ul { justify-content: center; gap: clamp(0.8rem, 5vw, 1.5rem); }
+      .primary-nav a { padding: 0.35rem 0; font-size: 0.88rem; }
     }
   </style>
 </head>
 <body>
-  <a href="#main-content" class="skip-link">Skip to content</a>
+  <a class="skip-link" href="#main-content">Skip to content</a>
 
-  <!-- Top Navigation Bar -->
   <header class="site-header">
-    <div class="nav-wrap">
-      <a href="index.html" class="brand">
+    <div class="header-inner">
+      <a class="brand" href="home.html" aria-label="Texas Hamburger Palace home">
         <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
         <span>Texas Hamburger<br>Palace</span>
       </a>
-      <nav class="main-nav" aria-label="Primary Navigation">
-        <a href="home.html">Home</a>
-        <a href="menu.html">Menu</a>
-        <a href="aboutus.html" class="active" aria-current="page">About</a>
-        <a href="contactus.html">Contact</a>
+      <nav class="primary-nav" aria-label="Main navigation">
+        <ul>
+          <li><a href="home.html">Home</a></li>
+          <li><a href="menu.html">Menu</a></li>
+          <li><a href="aboutus.html" aria-current="page">About</a></li>
+          <li><a href="contactus.html">Contact</a></li>
+        </ul>
       </nav>
     </div>
   </header>
 
-  <!-- Crimson Hero Header -->
-  <section class="hero">
+  <section class="hero" aria-labelledby="page-title">
     <div class="hero-inner">
-      <p class="hero-eyebrow">HOUSTON, TEXAS</p>
-      <h1>About Us</h1>
+      <p class="eyebrow">Houston, Texas</p>
+      <h1 id="page-title">About Us</h1>
       <p>Fresh, Quality, Value, and Delicious. Serving burgers, sandwiches, salads, side orders, and drinks in Houston.</p>
     </div>
   </section>
 
-  <!-- In-Page Section Links -->
   <nav class="quick-nav" aria-label="About Page Sections">
     <a href="#about-story">About Us</a>
     <a href="#details">Location, Hours &amp; Services</a>
@@ -403,15 +403,13 @@
   </nav>
 
   <main id="main-content" class="container">
-    <!-- Highlighted Overview Box -->
     <section id="about-story" class="featured-panel">
       <h2 class="section-title">About Texas Hamburger Palace</h2>
       <div class="card">
-        <p>Texas Hamburger Palace is a restaurant in Houston, Texas offering burgers, sandwiches, salads, side orders, and drinks.</p>
+        <p style="margin:0;">Texas Hamburger Palace is a restaurant in Houston, Texas offering burgers, sandwiches, salads, side orders, and drinks.</p>
       </div>
     </section>
 
-    <!-- Location, Hours & Services Grid -->
     <section id="details">
       <h2 class="section-title">Visit &amp; Services</h2>
       <div class="card-grid">
@@ -449,7 +447,6 @@
       </div>
     </section>
 
-    <!-- Frequently Asked Questions Cards -->
     <section id="faq">
       <h2 class="section-title">Frequently Asked Questions</h2>
       <div class="faq-grid">
@@ -487,7 +484,6 @@
       </div>
     </section>
 
-    <!-- Texas Hamburger History -->
     <section id="history">
       <h2 class="section-title">Texas Hamburger History</h2>
       <article class="card">
@@ -497,22 +493,19 @@
         </ol>
       </article>
     </section>
-
-    <!-- Takeout Callout Banner -->
-    <section class="takeout-cta">
-      <h2>Call for Takeout</h2>
-      <p>Takeout and catering available. Call Texas Hamburger Palace.</p>
-      <a href="tel:7139815151" class="cta-btn">Call (713) 981-5151</a>
-    </section>
   </main>
 
-  <!-- Footer -->
+  <section class="contact-band" aria-labelledby="takeout-title">
+    <h2 id="takeout-title">Call for Takeout</h2>
+    <p>Takeout and catering available. Call Texas Hamburger Palace.</p>
+    <a class="call-button" href="tel:+17139815151" aria-label="Call Texas Hamburger Palace at 713-981-5151 for takeout">Call (713) 981-5151</a>
+  </section>
+
   <footer class="site-footer">
-    <p><strong>Texas Hamburger Palace</strong> &middot; 5757 Ranchester, Houston, Texas 77036</p>
-    <p>Corner of Harwin and Ranchester &middot; (713) 981-5151</p>
-    <p>Monday–Friday 10:30 AM–5:00 PM &middot; Saturday 11:00 AM–4:00 PM</p>
+    <p><strong>Texas Hamburger Palace</strong> · 5757 Ranchester, Houston, Texas 77036</p>
+    <p>Corner of Harwin and Ranchester · <a href="tel:+17139815151">(713) 981-5151</a></p>
+    <p>Monday-Friday 10:30 AM-5:00 PM · Saturday 11:00 AM-4:00 PM</p>
     <p>Fresh, Quality, Value, and Delicious.</p>
-    <p>&copy; 2026 Texas Hamburger Palace | 5757 Ranchester, Houston, TX 77036 | (713) 981-5151</p>
   </footer>
 </body>
 </html>
