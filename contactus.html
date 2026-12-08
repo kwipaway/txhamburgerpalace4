@@ -465,7 +465,7 @@
     <div class="hero-inner">
       <p class="eyebrow">Houston, Texas</p>
       <h1 id="page-title">Contact Us</h1>
-      <p>Visit us at the corner of Harwin and Ranchester, call ahead for takeout, or reach out about catering.</p>
+      <p>"Visit us at the corner of Harwin and Ranchester, give us a call, or send us a message below."</p>
     </div>
   </section>
 
@@ -490,12 +490,6 @@
           <div><dt>Monday – Friday</dt><dd>10:30 a.m. – 5:00 p.m.</dd></div>
           <div><dt>Saturday</dt><dd>11:00 a.m. – 4:00 p.m.</dd></div>
         </dl>
-
-        <h4>Services</h4>
-        <div class="service-pills">
-          <span class="service-pill">Takeout Available</span>
-          <span class="service-pill">Catering Available</span>
-        </div>
 
         <div class="map-frame">
           <iframe
@@ -546,12 +540,6 @@
     </div>
   </main>
 
-  <section class="contact-band" aria-labelledby="takeout-title">
-    <h2 id="takeout-title">Call for Takeout</h2>
-    <p>Takeout and catering available. Call Texas Hamburger Palace.</p>
-    <a class="call-button" href="tel:+17139815151" aria-label="Call Texas Hamburger Palace at 713-981-5151 for takeout">Call (713) 981-5151</a>
-  </section>
-
   <footer class="site-footer">
     <p><strong>Texas Hamburger Palace</strong> · 5757 Ranchester, Houston, Texas 77036</p>
     <p>Corner of Harwin and Ranchester · <a href="tel:+17139815151">(713) 981-5151</a></p>
@@ -564,7 +552,7 @@
     document.getElementById('contact-form').addEventListener('submit', function (event) {
       event.preventDefault();
       document.getElementById('form-status').textContent =
-        'Thank you for reaching out! For immediate takeout orders or catering inquiries, please call (713) 981-5151.';
+        'Thank you for reaching out! For immediate inquiries, please call (713) 981-5151.';
       this.reset();
     });
   </script>
