@@ -1,0 +1,398 @@
+{
+  "business": {
+    "name": "Texas Hamburger Palace",
+    "address": "5757 Ranchester, Houston, Texas 77036",
+    "address_variation": "The home page says 5757 Ranchester Drive, Suite 1700, Houston, TX 77036. Other pages omit 'Drive, Suite 1700'; confirm the full address by phone if the distinction matters.",
+    "landmark": "Corner of Harwin and Ranchester",
+    "phone": "(713) 981-5151",
+    "phone_link": "tel:+17139815151",
+    "website": "https://www.texashamburgerpalace.com",
+    "hours": [
+      {
+        "days": "Monday-Friday",
+        "time": "10:30 AM-5:00 PM"
+      },
+      {
+        "days": "Saturday",
+        "time": "11:00 AM-4:00 PM"
+      },
+      {
+        "days": "Sunday",
+        "time": "Closed"
+      }
+    ],
+    "services": [
+      "Takeout available; call (713) 981-5151.",
+      "Catering available; call (713) 981-5151."
+    ],
+    "faqs": [
+      {
+        "question": "Where is Texas Hamburger Palace located?",
+        "answer": "5757 Ranchester, Houston, Texas 77036."
+      },
+      {
+        "question": "What is the phone number?",
+        "answer": "(713) 981-5151."
+      },
+      {
+        "question": "Does the restaurant offer catering?",
+        "answer": "Yes."
+      },
+      {
+        "question": "Does the restaurant offer takeout?",
+        "answer": "Yes. Call (713) 981-5151."
+      }
+    ],
+    "not_published": [
+      "Allergen or cross-contact information",
+      "Delivery availability",
+      "Reservations",
+      "Payment methods",
+      "Ingredient details beyond the descriptions below"
+    ]
+  },
+  "burger_default_toppings": "All burgers include lettuce, tomato, pickles, onion, mustard, and mayonnaise.",
+  "menu_categories": [
+    {
+      "name": "Combos & Specials",
+      "items": [
+        {
+          "name": "Texas Combo",
+          "price": "$12.95",
+          "description": "Old-fashioned cheeseburger, fries, and a drink."
+        },
+        {
+          "name": "Super Combo",
+          "price": "$14.65",
+          "description": "Bacon cheeseburger, grilled onions, fries, and a drink."
+        },
+        {
+          "name": "Texas Buffalo Cheeseburger",
+          "price": "$13.65",
+          "description": "Served with fries."
+        },
+        {
+          "name": "Turkey Swiss Burger",
+          "price": "$12.25",
+          "description": "Turkey burger with Swiss cheese, served with fries."
+        },
+        {
+          "name": "Crumbled Blue Cheese Burger",
+          "price": "$11.95",
+          "description": "Served with fries."
+        }
+      ]
+    },
+    {
+      "name": "Burgers",
+      "items": [
+        {
+          "name": "Hamburger",
+          "price": "$8.25",
+          "description": ""
+        },
+        {
+          "name": "Cheeseburger",
+          "price": "$8.50",
+          "description": ""
+        },
+        {
+          "name": "Double Meat Burger",
+          "price": "$10.50",
+          "description": ""
+        },
+        {
+          "name": "Double Meat Cheeseburger",
+          "price": "$10.75",
+          "description": ""
+        },
+        {
+          "name": "Double Meat Bacon Cheeseburger",
+          "price": "$12.10",
+          "description": ""
+        },
+        {
+          "name": "Double Jalapeño Burger",
+          "price": "$11.10",
+          "description": ""
+        },
+        {
+          "name": "Bacon Cheeseburger",
+          "price": "$9.85",
+          "description": "Bacon, cheese"
+        },
+        {
+          "name": "Jalapeno Cheeseburger",
+          "price": "$9.10",
+          "description": "Jalapeno, cheese"
+        },
+        {
+          "name": "Chili Burger",
+          "price": "$8.95",
+          "description": "Chili"
+        },
+        {
+          "name": "Swiss Burger",
+          "price": "$8.50",
+          "description": ""
+        },
+        {
+          "name": "Mushroom Swiss Burger",
+          "price": "$9.50",
+          "description": "Mushrooms and Swiss cheese."
+        },
+        {
+          "name": "Hickory Burger",
+          "price": "$8.50",
+          "description": "With Swiss cheese."
+        },
+        {
+          "name": "California Burger",
+          "price": "$10.95",
+          "description": "Includes guacamole, bacon, and cheese."
+        },
+        {
+          "name": "John's Own Burger",
+          "price": "$10.95",
+          "description": "Includes double meat, cheese, and grilled onions."
+        },
+        {
+          "name": "Texas Blackened Burger",
+          "price": "$8.50",
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "House Specialties",
+      "items": [
+        {
+          "name": "Grilled Cheese",
+          "price": "$4.25",
+          "description": ""
+        },
+        {
+          "name": "BLT",
+          "price": "$7.25",
+          "description": "Served on a bun."
+        },
+        {
+          "name": "Chili Bowl",
+          "price": "$6.25",
+          "description": "12-ounce bowl."
+        },
+        {
+          "name": "Grilled Chicken Sandwich",
+          "price": "$10.65",
+          "description": "With grilled mushrooms."
+        },
+        {
+          "name": "Grilled Ham and Cheese",
+          "price": "$9.95",
+          "description": "Served with fries."
+        },
+        {
+          "name": "Philadelphia Cheese Steak",
+          "price": "$11.95",
+          "description": "Served with fries."
+        },
+        {
+          "name": "Philadelphia Cheese Chicken",
+          "price": "$11.95",
+          "description": "Served with fries."
+        },
+        {
+          "name": "Fried Chicken Strips",
+          "price": "$11.25",
+          "description": "Served with onion rings."
+        },
+        {
+          "name": "Blackened Fish Sandwich",
+          "price": "$12.75",
+          "description": "Served with onion rings."
+        },
+        {
+          "name": "Blackened Chicken",
+          "price": "$12.65",
+          "description": "With Swiss cheese and fries."
+        },
+        {
+          "name": "Soy Protein Burger",
+          "price": "$11.75",
+          "description": "Served with onion rings."
+        }
+      ]
+    },
+    {
+      "name": "Salads",
+      "items": [
+        {
+          "name": "Texas Super Salad",
+          "price": "$10.45",
+          "description": "With ham and bacon."
+        },
+        {
+          "name": "Grilled Chicken Salad",
+          "price": "$10.95",
+          "description": ""
+        },
+        {
+          "name": "Fried Chicken Salad",
+          "price": "$10.95",
+          "description": ""
+        }
+      ],
+      "house_dressings": [
+        "Ranch",
+        "Italian",
+        "Honey Mustard",
+        "Blue Cheese"
+      ]
+    },
+    {
+      "name": "Side Orders",
+      "items": [
+        {
+          "name": "Fresh Cut Texas Fries",
+          "price": "$3.20",
+          "description": ""
+        },
+        {
+          "name": "Spicy Fries",
+          "price": "$4.50",
+          "description": ""
+        },
+        {
+          "name": "Chili Fries",
+          "price": "$4.70",
+          "description": ""
+        },
+        {
+          "name": "Fried Mushrooms",
+          "price": "$5.50",
+          "description": ""
+        },
+        {
+          "name": "Fried Cheese Sticks",
+          "price": "$5.50",
+          "description": ""
+        },
+        {
+          "name": "Fried Zucchini",
+          "price": "$5.00",
+          "description": ""
+        },
+        {
+          "name": "Onion Rings",
+          "price": "$4.50",
+          "description": ""
+        },
+        {
+          "name": "Stuffed Jalapeños",
+          "price": "$5.20",
+          "description": ""
+        },
+        {
+          "name": "Sweet Potato Fries",
+          "price": "$5.00",
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "Drinks",
+      "items": [
+        {
+          "name": "Regular Drink",
+          "price": "$3.00",
+          "description": "Available options: Tea, Pepsi, Dr. Pepper, Mountain Dew, Root Beer, Strawberry, Diet Pepsi."
+        }
+      ]
+    },
+    {
+      "name": "Burger Add-ons",
+      "items": [
+        {
+          "name": "Extra Patty",
+          "price": "$2.75",
+          "description": ""
+        },
+        {
+          "name": "Buffalo Patty",
+          "price": "$5.25",
+          "description": ""
+        },
+        {
+          "name": "Turkey Patty",
+          "price": "$4.00",
+          "description": ""
+        },
+        {
+          "name": "Chicken Patty",
+          "price": "$4.00",
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "Extras for Burgers",
+      "items": [
+        {
+          "name": "Bacon",
+          "price": "$2.50",
+          "description": ""
+        },
+        {
+          "name": "Grilled Onions",
+          "price": "$0.75",
+          "description": ""
+        },
+        {
+          "name": "Cheese",
+          "price": "$0.95",
+          "description": ""
+        },
+        {
+          "name": "Sliced Jalapeños",
+          "price": "$0.75",
+          "description": ""
+        },
+        {
+          "name": "Hickory Sauce",
+          "price": "$0.55",
+          "description": ""
+        },
+        {
+          "name": "Ranch",
+          "price": "$0.50",
+          "description": ""
+        },
+        {
+          "name": "Sauteed Mushrooms",
+          "price": "$0.95",
+          "description": ""
+        },
+        {
+          "name": "Chili",
+          "price": "$1.95",
+          "description": ""
+        },
+        {
+          "name": "Guacamole",
+          "price": "$1.75",
+          "description": ""
+        },
+        {
+          "name": "Chips",
+          "price": "$1.50",
+          "description": ""
+        },
+        {
+          "name": "Fried Egg",
+          "price": "$1.50",
+          "description": ""
+        }
+      ]
+    }
+  ]
+}
