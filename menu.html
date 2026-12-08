@@ -972,6 +972,25 @@
         .replace(/^-|-$/g, "");
     }
 
+    const photoFilenameOverrides = {
+      "John's Own Burger": "johns-own-burger.webp",
+    };
+    const drinkPhotoFilenames = {
+      "Tea": "tea.webp",
+      "Pepsi": "pepsi.webp",
+      "Dr. Pepper": "dr-pepper.webp",
+      "Mountain Dew": "mountain-dew.webp",
+      "Root Beer": "root-beer.webp",
+      "Strawberry": "strawberry-soda.webp",
+      "Diet Pepsi": "diet-pepsi.webp",
+    };
+    const dressingPhotoFilenames = {
+      "Ranch": "ranch-dressing.webp",
+      "Italian": "italian-dressing.webp",
+      "Honey Mustard": "honey-mustard-dressing.webp",
+      "Blue Cheese": "blue-cheese-dressing.webp",
+    };
+
     async function loadAvailablePhoto(image) {
       try {
         const response = await fetch(image.dataset.photoSrc, { method: "HEAD" });
@@ -994,9 +1013,8 @@
         }, { rootMargin: "200px" })
       : null;
 
-    function addPhotoSpot(element, name, prefix = "") {
+    function addPhotoSpot(element, name, filename = photoFilenameOverrides[name] || `${slugifyPhotoName(name)}.webp`) {
       const image = document.createElement("img");
-      const filename = `${prefix}${slugifyPhotoName(name)}.webp`;
       image.className = "menu-photo";
       image.alt = "";
       image.loading = "lazy";
@@ -1030,11 +1048,13 @@
     }
 
     for (const option of document.querySelectorAll(".beverage-option")) {
-      addPhotoSpot(option, option.textContent.trim(), "drink-");
+      const name = option.textContent.trim();
+      addPhotoSpot(option, name, drinkPhotoFilenames[name]);
     }
 
     for (const dressing of document.querySelectorAll(".dressing-tags li")) {
-      addPhotoSpot(dressing, dressing.textContent.trim(), "house-dressing-");
+      const name = dressing.textContent.trim();
+      addPhotoSpot(dressing, name, dressingPhotoFilenames[name]);
     }
   </script>
 </body>
